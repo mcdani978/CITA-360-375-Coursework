@@ -1,0 +1,16 @@
+site_name: Technical Coursework
+
+theme:
+  name: material
+  features:
+    - navigation.expand
+    - content.code.copy
+
+markdown_extensions:
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.snippets
+
+nav:
+  - CITA 375: cita-375/index.md
+  - CITA 360: cita-360/index.md
