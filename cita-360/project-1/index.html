@@ -1,0 +1,441 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Project 1 - On-Premises Active Directory, Entra ID Synchronization, and MFA - Technical Coursework</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#project-1-on-premises-active-directory-entra-id-synchronization-and-mfa" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Technical Coursework" class="md-header__button md-logo" aria-label="Technical Coursework" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Technical Coursework
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Project 1 - On-Premises Active Directory, Entra ID Synchronization, and MFA
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Technical Coursework" class="md-nav__button md-logo" aria-label="Technical Coursework" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Technical Coursework
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cita-375/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CITA 375
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CITA 360
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="project-1-on-premises-active-directory-entra-id-synchronization-and-mfa">Project 1 - On-Premises Active Directory, Entra ID Synchronization, and MFA</h1>
+<details class="note">
+<summary>1. On-Premises Network Setup</summary>
+<p>This section documents the setup of an on-premises Windows network using a domain controller, Active Directory, DNS, and DHCP. A Windows client was joined to the domain, and Active Directory objects, organizational units, and network shares were configured.</p>
+<p><strong>Domain Controller and Domain Setup</strong></p>
+<p><img alt="Domain Controller Setup" src="../images/project-1/Screenshot1.png" /></p>
+<p><img alt="Active Directory Configuration" src="../images/project-1/Screenshot2.png" /></p>
+<p><img alt="DNS and DHCP Configuration" src="../images/project-1/Screenshot3.png" /></p>
+<p><img alt="Windows Client Domain Join" src="../images/project-1/Screenshot4.png" /></p>
+<p><strong>User Account and Security Group Creation</strong></p>
+<p><img alt="User Account Creation" src="../images/project-1/Screenshot5.png" /></p>
+<p><img alt="Security Group Creation" src="../images/project-1/Screenshot6.png" /></p>
+<p><strong>Organizational Unit Creation</strong></p>
+<p>Created the <code>member_servers</code> and <code>windows_clients</code> organizational units to organize domain computers.</p>
+<p><img alt="Organizational Units" src="../images/project-1/Screenshot7.png" /></p>
+<p><strong>Software Deployment Group</strong></p>
+<p>Created a security group named <code>software_deploy</code>.</p>
+<p><img alt="Software Deployment Group" src="../images/project-1/Screenshot8.png" /></p>
+<p><strong>Network Share and Access Restrictions</strong></p>
+<p>Created a network share and configured permissions to restrict access.</p>
+<p><img alt="Network Share Configuration" src="../images/project-1/Screenshot9.png" /></p>
+<p><img alt="Share Permissions" src="../images/project-1/Screenshot10.png" /></p>
+<p><img alt="Share Access Validation" src="../images/project-1/Screenshot11.png" /></p>
+<p><strong>Hidden Network Share</strong></p>
+<p><img alt="Hidden Network Share" src="../images/project-1/Screenshot12.png" /></p>
+<p><strong>Administrative Shares</strong></p>
+<p><img alt="Administrative Shares" src="../images/project-1/Screenshot13.png" /></p>
+</details>
+<hr />
+<details class="note">
+<summary>2. Microsoft Entra Connect Configuration and Synchronization</summary>
+<p>Configured Microsoft Entra Connect to synchronize the on-premises Active Directory environment with Microsoft Entra ID. Synchronization settings included filtering options and password synchronization.</p>
+<p><strong>Entra Connect Setup</strong></p>
+<p><img alt="Entra Connect Setup" src="../images/project-1/Screenshot14.png" /></p>
+<p><strong>Synchronization Settings</strong></p>
+<p><img alt="Synchronization Configuration" src="../images/project-1/Screenshot15.png" /></p>
+<p><img alt="Synchronization Filtering" src="../images/project-1/Screenshot16.png" /></p>
+<p><img alt="Password Synchronization Settings" src="../images/project-1/Screenshot17.png" /></p>
+<p><strong>Manual Synchronization and Schedule</strong></p>
+<p>A manual synchronization can be initiated through PowerShell using a Full Sync, Delta Sync, or Initial Sync. I performed a Full Sync, as shown in the screenshot.</p>
+<p>By default, automatic synchronization runs every 30 minutes. The next scheduled synchronization is a Delta Sync, which only processes changes since the previous synchronization. Synchronization logs are retained for seven days before being purged.</p>
+<p><img alt="Manual Synchronization and Schedule" src="../images/project-1/Screenshot18.png" /></p>
+</details>
+<hr />
+<details class="note">
+<summary>3. User Provisioning and Management</summary>
+<p>This section demonstrates how Active Directory users and groups synchronize to Microsoft Entra ID and how changes made on-premises are reflected in Microsoft 365.</p>
+<p><strong>User and Group Synchronization</strong></p>
+<p><img alt="Synchronized User Account" src="../images/project-1/Screenshot19.png" /></p>
+<p><img alt="Synchronized Security Group" src="../images/project-1/Screenshot20.png" /></p>
+<p><strong>User Attribute Synchronization</strong></p>
+<p>Demonstrated how changes to user attributes, such as a user's name or job title, in on-premises Active Directory synchronize to Microsoft 365.</p>
+<p><img alt="On-Premises User Attribute Changes" src="../images/project-1/Screenshot21.png" /></p>
+<p><img alt="Synchronized Microsoft 365 User Attributes" src="../images/project-1/Screenshot22.png" /></p>
+<p><strong>Disabling a User Account</strong></p>
+<p>Disabled a user account in on-premises Active Directory and observed the resulting change in Microsoft 365.</p>
+<p><img alt="Disabled Active Directory User" src="../images/project-1/Screenshot23.png" /></p>
+<p><img alt="Microsoft 365 Account Status" src="../images/project-1/Screenshot24.png" /></p>
+</details>
+<hr />
+<details class="note">
+<summary>4. Multifactor Authentication (MFA) Implementation</summary>
+<p>Implemented Multifactor Authentication for Microsoft 365 user accounts to strengthen account security. MFA was configured for a group of users, requiring them to complete setup during their next login.</p>
+<p><strong>MFA Group Configuration</strong></p>
+<p><img alt="MFA Group Settings" src="../images/project-1/Screenshot25.png" /></p>
+<p><strong>Sample User MFA Setup</strong></p>
+<p>Enabled MFA for a sample user account and then attempted to sign in to Microsoft 365. The user was prompted to configure MFA using a phone and an authentication app.</p>
+<p><img alt="MFA Setup Step 1" src="../images/project-1/Screenshot26.png" /></p>
+<p><img alt="MFA Setup Step 2" src="../images/project-1/Screenshot27.png" /></p>
+<p><img alt="MFA Setup Step 3" src="../images/project-1/Screenshot28.png" /></p>
+<p><img alt="MFA Setup Step 4" src="../images/project-1/Screenshot29.png" /></p>
+<p><img alt="MFA Setup Step 5" src="../images/project-1/Screenshot30.png" /></p>
+<p><img alt="MFA Setup Step 6" src="../images/project-1/Screenshot31.png" /></p>
+<p><img alt="MFA Setup Step 7" src="../images/project-1/Screenshot32.png" /></p>
+<p><img alt="MFA Setup Step 8" src="../images/project-1/Screenshot33.png" /></p>
+<p><img alt="MFA Setup Step 9" src="../images/project-1/Screenshot34.png" /></p>
+<p><img alt="MFA Setup Step 10" src="../images/project-1/Screenshot35.png" /></p>
+<p><img alt="MFA Setup Step 11" src="../images/project-1/Screenshot36.png" /></p>
+<p><img alt="MFA Setup Step 12" src="../images/project-1/Screenshot37.png" /></p>
+<p><img alt="MFA Setup Step 13" src="../images/project-1/Screenshot38.png" /></p>
+<p><img alt="MFA Setup Step 14" src="../images/project-1/Screenshot39.png" /></p>
+<p><strong>Benefits of Multifactor Authentication</strong></p>
+<p>MFA strengthens authentication by requiring an additional verification step, such as a code or approval through a phone. This makes accounts more secure because a stolen password alone is not enough to access the account.</p>
+</details>
+<hr />
+<details class="note">
+<summary>5. PowerShell Integration</summary>
+<p>Used PowerShell to initiate a manual full synchronization between on-premises Active Directory and Microsoft Entra ID.</p>
+<p>The command forces a full synchronization, which is useful when synchronization is not working properly or when recent changes need to be processed immediately instead of waiting for the automatic 30-minute cycle.</p>
+<p><img alt="PowerShell Full Synchronization Command" src="../images/project-1/Screenshot40.png" /></p>
+<p><strong>PowerShell for Active Directory Management</strong></p>
+<p>PowerShell is a powerful tool for managing Active Directory because it allows administrators to create, update, and delete users, groups, and other directory objects using commands. It also saves time by automating tasks that would otherwise take much longer to complete manually.</p>
+</details>
+<hr />
+<details class="note">
+<summary>6. In-Class PowerShell Activity</summary>
+<p>Completed an in-class activity on the domain controller using PowerShell. The activity demonstrated how to create and manage organizational units, groups, and users.</p>
+<p><strong>Create an Organizational Unit with a Description</strong></p>
+<p><img alt="Create Organizational Unit" src="../images/project-1/Screenshot41.png" /></p>
+<p><strong>Create a Group Within the Organizational Unit</strong></p>
+<p><img alt="Create Group Within OU" src="../images/project-1/Screenshot42.png" /></p>
+<p><strong>Create Users Within the Group</strong></p>
+<p><img alt="Create Users Within Group" src="../images/project-1/Screenshot43.png" /></p>
+<p><strong>Modify the Organizational Unit Description</strong></p>
+<p><img alt="Modify OU Description" src="../images/project-1/Screenshot44.png" /></p>
+<p><strong>Remove a User from the Group</strong></p>
+<p><img alt="Remove User from Group" src="../images/project-1/Screenshot45.png" /></p>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.expand", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

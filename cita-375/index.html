@@ -1,0 +1,1403 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+        <link rel="next" href="../cita-360/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>CITA 375 - Technical Coursework</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cita-375-internet-intranet-firewalls" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Technical Coursework" class="md-header__button md-logo" aria-label="Technical Coursework" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Technical Coursework
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CITA 375
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Technical Coursework" class="md-nav__button md-logo" aria-label="Technical Coursework" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Technical Coursework
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CITA 375
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CITA 375
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#project-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cita-360/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CITA 360
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#project-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cita-375-internet-intranet-firewalls">CITA 375 - Internet &amp; Intranet Firewalls</h1>
+<p>A collection of assignments, labs, and technical projects completed under Professor Cronn, showcasing hands-on experience with IT infrastructure and networking. CITA 360 and CITA 375 were among my favorite courses and the work I'm most proud of.</p>
+<details class="note">
+<summary>Project 1 - Three-Interface Firewall Design, Routing &amp; DMZ Deployment</summary>
+<p>This documentation covers the network design, firewall configuration, routing, DMZ deployment, connectivity testing, and troubleshooting completed for the project.</p>
+<h2 id="project-overview">Project Overview</h2>
+<p>This project focused on designing and implementing a segmented network using pfSense, configuring routing between network segments, deploying an internal web service in a DMZ, and validating connectivity.</p>
+<p>The network was divided into three security zones:</p>
+<ul>
+<li><strong>LAN:</strong> Trusted internal network</li>
+<li><strong>DMZ:</strong> Semi-trusted network for hosted services</li>
+<li><strong>WAN:</strong> Untrusted external network</li>
+</ul>
+<p>The goal was to establish a functional network and validate its infrastructure before applying more restrictive firewall policies.</p>
+<details class="note">
+<summary>1. Network Diagram</summary>
+<p>The network design documents the three firewall interfaces, their IP addressing, routing configuration, and the location of the Nginx web server.</p>
+<p>The diagram should identify:</p>
+<ul>
+<li>LAN, DMZ, and WAN interfaces</li>
+<li>IP addresses and subnet boundaries</li>
+<li>Routing between network segments</li>
+<li>Nginx server placement in the DMZ</li>
+<li>Traffic flow between network segments</li>
+<li>Trust boundaries separating the networks</li>
+</ul>
+<p><strong>Network diagram screenshot:</strong></p>
+<p><img alt="Screenshot 1 - Network diagram" src="images/project-1/Screenshot1.png" /></p>
+<p><em>Figure 1: Network diagram showing the segmented network design.</em></p>
+</details>
+<details class="note">
+<summary>2. vmPing Connectivity Validation</summary>
+<p>vmPing was used to test connectivity between network devices and verify routing between the internal network segments.</p>
+<p><strong>Connectivity screenshot:</strong></p>
+<p><img alt="Screenshot 2 - vmPing connectivity validation" src="images/project-1/Screenshot2.png" /></p>
+<p><em>Figure 2: vmPing results used to evaluate connectivity between network devices.</em></p>
+<p>The Windows 10 client was not responding to ping requests in the screenshot. I believed this was a host-level issue because the client's network configuration was set up correctly. This was an important troubleshooting observation during connectivity validation.</p>
+</details>
+<details class="note">
+<summary>3. Firewall Configuration</summary>
+<p>The firewall interfaces and basic rules were configured in pfSense to establish internal connectivity while maintaining separate LAN, DMZ, and WAN network segments.</p>
+<p><strong>Firewall configuration screenshots:</strong></p>
+<p><img alt="Screenshot 3 - Firewall configuration" src="images/project-1/Screenshot3.png" /></p>
+<p><em>Figure 3: Firewall configuration.</em></p>
+<p><img alt="Screenshot 4 - Firewall configuration" src="images/project-1/ScreenShot4.png" /></p>
+<p><em>Figure 4: Firewall configuration.</em></p>
+<p><img alt="Screenshot 5 - Firewall configuration" src="images/project-1/ScreenShot5.png" /></p>
+<p><em>Figure 5: Firewall configuration.</em></p>
+<p><img alt="Screenshot 6 - Firewall configuration" src="images/project-1/Screenshot6.png" /></p>
+<p><em>Figure 6: Firewall configuration.</em></p>
+<p><img alt="Screenshot 7 - Firewall configuration" src="images/project-1/Screenshot7.png" /></p>
+<p><em>Figure 7: Firewall configuration.</em></p>
+<p><img alt="Screenshot 8 - Firewall configuration" src="images/project-1/Screenshot8.png" /></p>
+<p><em>Figure 8: Firewall configuration.</em></p>
+</details>
+<details class="note">
+<summary>4. BGP Configuration</summary>
+<p>Border Gateway Protocol (BGP) was included in the routing configuration to support route exchange between network devices.</p>
+<p>The following screenshots document the BGP configuration used in the project.</p>
+<p><img alt="Screenshot 9 - BGP configuration" src="images/project-1/Screenshot9.png" /></p>
+<p><em>Figure 9: BGP configuration.</em></p>
+<p><img alt="Screenshot 10 - BGP configuration" src="images/project-1/Screenshot10.png" /></p>
+<p><em>Figure 10: BGP configuration.</em></p>
+<p><img alt="Screenshot 11 - BGP configuration" src="images/project-1/Screenshot11.png" /></p>
+<p><em>Figure 11: BGP configuration.</em></p>
+</details>
+<details class="note">
+<summary>5. LAN Router Configuration</summary>
+<p>These screenshots document the LAN router configuration used in the network design.</p>
+<p><img alt="Screenshot 12 - LAN router configuration" src="images/project-1/Screenshot12.png" /></p>
+<p><em>Figure 12: LAN router configuration.</em></p>
+<p><img alt="Screenshot 13 - LAN router configuration" src="images/project-1/Screenshot13.png" /></p>
+<p><em>Figure 13: LAN router configuration.</em></p>
+</details>
+<details class="note">
+<summary>6. DMZ Router Configuration</summary>
+<p>These screenshots document the DMZ router configuration and its role in connecting the segmented network.</p>
+<p><img alt="Screenshot 14 - DMZ router configuration" src="images/project-1/Screenshot14.png" /></p>
+<p><em>Figure 14: DMZ router configuration.</em></p>
+<p><img alt="Screenshot 15 - DMZ router configuration" src="images/project-1/ScreenShot15.png" /></p>
+<p><em>Figure 15: DMZ router configuration.</em></p>
+</details>
+<details class="note">
+<summary>7. Firewall Rules and Rule Processing</summary>
+<p>Basic <strong>Allow Any</strong> rules were initially used on the LAN and DMZ interfaces to establish connectivity and test the network infrastructure.</p>
+<p>During this stage, the priority was to verify that devices and network segments could communicate before introducing more restrictive security policies.</p>
+<p><strong>Why Allow Any rules were used</strong></p>
+<p>Broad rules made it easier to test connectivity and identify configuration problems without restrictive policies blocking required traffic. These rules were used for initial infrastructure validation, not as the final security configuration.</p>
+<p><strong>How pfSense processes rules</strong></p>
+<p>pfSense evaluates firewall rules on the interface where traffic enters the firewall. Rules are processed from top to bottom, and the first matching rule determines whether the traffic is allowed or blocked.</p>
+<p><strong>Why rule order matters</strong></p>
+<p>A rule placed above another matching rule may determine the outcome before the lower rule is evaluated. More specific rules should therefore be placed in the appropriate order.</p>
+<p><strong>Preparing for future security restrictions</strong></p>
+<p>The initial Allow Any rules provide a working baseline for testing. In the next project, these broad rules can be replaced with more specific policies that follow the principle of least privilege.</p>
+<p>WAN port forwarding and public exposure were not required for this project.</p>
+</details>
+<details class="note">
+<summary>8. DMZ Service Deployment - Nginx with Docker</summary>
+<p>A simple Nginx web server was deployed in the DMZ using Docker. The purpose was to host an internal web service and demonstrate how a service can operate in a separate network segment.</p>
+<p>The project required verifying that LAN systems could access the DMZ service without exposing it publicly.</p>
+<p><strong>Docker commands:</strong></p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/nginx_site"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Hello from nginx"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/nginx_site/index.html"</span>
+
+docker<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>nginx<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+
+docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--name<span class="w"> </span>nginx<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-p<span class="w"> </span><span class="m">80</span>:80<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/nginx_site:/usr/share/nginx/html:ro"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--restart<span class="w"> </span>unless-stopped<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>nginx:alpine
+</code></pre></div>
+<p><strong>Deployment screenshots:</strong></p>
+<p><img alt="Screenshot 16 - Nginx Docker deployment" src="images/project-1/Screenshot16.png" /></p>
+<p><em>Figure 16: Nginx and Docker deployment.</em></p>
+<p><img alt="Screenshot 17 - Nginx Docker deployment" src="images/project-1/ScreenShot17.png" /></p>
+<p><em>Figure 17: Nginx and Docker deployment.</em></p>
+<p><img alt="Screenshot 18 - Nginx Docker deployment" src="images/project-1/Screenshot18.png" /></p>
+<p><em>Figure 18: Nginx and Docker deployment.</em></p>
+<p><img alt="Screenshot 19 - Nginx Docker deployment" src="images/project-1/ScreenShot19.png" /></p>
+<p><em>Figure 19: Nginx and Docker deployment.</em></p>
+</details>
+<details class="note">
+<summary>9. Troubleshooting</summary>
+<p>During this lab, I encountered several issues because some of my initial interface configurations were incorrect.</p>
+<p>On the DMZ router, for example, I had both the LAN uplink and the DMZ uplink connected at the same time, which caused connectivity problems. I also had several IP addresses configured incorrectly, preventing the networks from communicating properly.</p>
+<p>After troubleshooting, I corrected the network topology. During class, I also received help configuring the remaining components, as several settings still needed to be corrected.</p>
+<p>Although I made several mistakes along the way, the troubleshooting process taught me a lot about proper network design, routing, and firewall configuration. Working through these challenges gave me a much better understanding of how the different components work together.</p>
+</details>
+<details class="note">
+<summary>10. Project Reflection</summary>
+<p><strong>What did you learn about network segmentation?</strong></p>
+<p>I learned that segmentation means dividing a network into separate sections so devices are not all directly connected. This makes the network more secure and easier to manage.</p>
+<p><strong>Why is a DMZ important?</strong></p>
+<p>A DMZ keeps services such as web servers separate from the internal network. If a service in the DMZ is compromised, this separation helps protect the rest of the network.</p>
+<p><strong>Why is infrastructure validation important before hardening?</strong></p>
+<p>Infrastructure validation is important because the network needs to work correctly before restrictive security rules are introduced. Applying security rules too early could block important traffic or prevent administrators from accessing systems.</p>
+</details>
+<details class="note">
+<summary>11. Project Grading Criteria</summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Grading Category</th>
+<th style="text-align: right;">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Network Design &amp; Planning</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td style="text-align: left;">Firewall Interface Configuration</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td style="text-align: left;">Routing Configuration</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td style="text-align: left;">DMZ Service Deployment</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td style="text-align: left;">Connectivity Validation</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td style="text-align: left;">Documentation &amp; Explanation</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="note">
+<summary>Project 2 - Demonstration of Firewall Access Control</summary>
+<h1 id="project-2-demonstration-of-firewall-access-control">Project 2 - Demonstration of Firewall Access Control</h1>
+<p>This project builds on the three-interface firewall design from Project 1. The goal was to make a web service hosted in the DMZ accessible from the outside network while maintaining firewall restrictions and network segmentation.</p>
+<p>The project uses pfSense, Docker, and Nginx to demonstrate NAT port forwarding, firewall access control, and controlled access to a DMZ-hosted web service.</p>
+<details class="note">
+<summary>1. Network Diagram</summary>
+<p>The network maintains three separate security zones:</p>
+<ul>
+<li><strong>LAN:</strong> Trusted internal network.</li>
+<li><strong>DMZ:</strong> Semi-trusted network hosting the Nginx web server.</li>
+<li><strong>WAN:</strong> Untrusted external network.</li>
+</ul>
+<p>The Nginx service is hosted at <code>10.10.0.5</code> in the DMZ. External TCP traffic arriving on WAN port <code>4321</code> is forwarded to the DMZ server on port <code>80</code>.</p>
+<p><img alt="Project 2 network diagram" src="images/project-2/Screenshot1.png" /></p>
+</details>
+<details class="note">
+<summary>2. VM Ping Connectivity Validation</summary>
+<p>Before configuring external access, internal connectivity was checked to confirm that the network interfaces, routing, and segmentation were functioning as intended.</p>
+<p>These tests helped verify communication between the virtual machines and the firewall before exposing the web service through NAT.</p>
+<p><img alt="VM ping connectivity validation" src="images/project-2/Screenshot2.png" /></p>
+</details>
+<details class="note">
+<summary>3. Firewall and NAT Configuration</summary>
+<p><strong>WAN NAT Port Forwarding</strong></p>
+<p>The NAT port-forward rule allows external TCP traffic arriving on the WAN interface at port <code>4321</code> to be translated and forwarded to the internal DMZ web server at <code>10.10.0.5</code> on port <code>80</code>. This enables controlled public access to the Nginx service.</p>
+<p><img alt="WAN NAT port forwarding rule" src="images/project-2/Screenshot3.png" /></p>
+<p><strong>WAN Firewall Rules</strong></p>
+<p>The WAN firewall rules control which traffic is allowed to reach the firewall from outside the network.</p>
+<ul>
+<li><strong>Rule 1 – Allow HTTPS (Port 443):</strong> Allows HTTPS traffic to enter the firewall.</li>
+<li><strong>Rule 2 – Allow HTTP (Port 80):</strong> Allows HTTP traffic to enter the firewall.</li>
+<li><strong>Rule 3 – NAT Allow_Nginx_TCP_4321:</strong> Allows external users to reach the Nginx service through the configured port-forwarding rule.</li>
+<li><strong>Rule 4 – Allow Ping (ICMP):</strong> Allows devices to ping the firewall to check connectivity.</li>
+</ul>
+<p><img alt="WAN firewall rules" src="images/project-2/Screenshot4.png" /></p>
+<p><strong>DMZ Firewall Rules</strong></p>
+<p>The DMZ rules help control communication between the semi-trusted DMZ and other networks.</p>
+<ul>
+<li><strong>Rule 1 – Allow DMZ outbound internet traffic:</strong> Allows DMZ devices to initiate outbound internet connections for activities such as downloading updates.</li>
+<li><strong>Rule 2 – Block DMZ to LAN:</strong> Prevents devices in the DMZ from accessing the trusted LAN, helping protect internal systems if a DMZ service is compromised.</li>
+</ul>
+<p><img alt="DMZ firewall rules" src="images/project-2/Screenshot5.png" /></p>
+<p><strong>LAN Firewall Rules</strong></p>
+<p>The LAN rules preserve normal internal network access while maintaining administrative access to the firewall.</p>
+<ul>
+<li><strong>Rule 1 – Anti-Lockout Rule:</strong> Helps ensure that administrators can continue accessing the firewall management interface from the LAN.</li>
+<li><strong>Rule 2 – Default allow LAN to any rule (IPv4):</strong> Allows LAN devices to communicate with other networks using IPv4.</li>
+<li><strong>Rule 3 – Default allow LAN IPv6 to any rule:</strong> Allows LAN devices to communicate with other networks using IPv6.</li>
+</ul>
+<p><img alt="LAN firewall rules" src="images/project-2/Screenshot6.png" /></p>
+</details>
+<details class="note">
+<summary>4. Nginx Deployment</summary>
+<p>Nginx was deployed in the DMZ using Docker. The container listens internally on port <code>80</code>, while Docker maps host port <code>4321</code> to the container's port <code>80</code>.</p>
+<p>The following commands were used to create the website content and launch the container:</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/nginx_site"</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"Hello from nginx on 4321"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/nginx_site/index.html"</span>
+
+docker<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>nginx4321<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+
+docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--name<span class="w"> </span>nginx4321<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-p<span class="w"> </span><span class="m">4321</span>:80<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/nginx_site:/usr/share/nginx/html:ro"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--restart<span class="w"> </span>unless-stopped<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>nginx:alpine
+</code></pre></div>
+<p><strong>Docker Deployment</strong></p>
+<p><img alt="Nginx Docker deployment" src="images/project-2/Screenshot7.png" /></p>
+<p><strong>Running Container</strong></p>
+<p><img alt="Running Nginx container" src="images/project-2/Screenshot8.png" /></p>
+<p><strong>Internal Access Test</strong></p>
+<p>The Nginx service was tested from the internal network to confirm that it was responding before relying on external NAT access.</p>
+<p><img alt="Internal Nginx access test" src="images/project-2/Screenshot9.png" /></p>
+<p><strong>External Access Test</strong></p>
+<p>External access was tested through the WAN address using port <code>4321</code>, demonstrating the configured port-forwarding path to the DMZ web server.</p>
+<p><img alt="External Nginx access test" src="images/project-2/Screenshot10.png" /></p>
+</details>
+<details class="note">
+<summary>5. Access Control Validation</summary>
+<p>The final tests demonstrated that the Nginx service could be reached through the intended WAN port while network segmentation remained in place.</p>
+<p>This configuration enforces least privilege by permitting the required Nginx service through the configured WAN-to-DMZ port forward, blocking WAN access to the LAN, and preventing unrestricted DMZ-to-LAN communication. The firewall rules limit unnecessary access and help reduce the network's attack surface.</p>
+<p><strong>External User Access</strong></p>
+<p><img alt="External user accessing Nginx" src="images/project-2/Screenshot11.png" /></p>
+<p><strong>LAN Segmentation</strong></p>
+<p>The LAN remained separated from the untrusted WAN network while retaining its intended internal connectivity.</p>
+<p><img alt="LAN segmentation validation" src="images/project-2/Screenshot12.png" /></p>
+<p><strong>DMZ Restrictions</strong></p>
+<p>The DMZ-to-LAN restriction was configured to prevent the web server network from freely accessing trusted internal systems.</p>
+<p><img alt="DMZ restriction validation" src="images/project-2/Screenshot13.png" /></p>
+</details>
+<details class="note">
+<summary>6. Troubleshooting</summary>
+<p>Most of the project was completed without major issues. The more challenging parts were configuring the NAT rule and establishing the appropriate DMZ restrictions.</p>
+<p>While cleaning up redundant firewall rules, I accidentally deleted an important rule. I used an earlier screenshot to identify the missing configuration and restore it. I also spent additional time checking the DMZ lockdown rules to make sure the intended traffic was permitted without allowing unnecessary access.</p>
+</details>
+<details class="note">
+<summary>7. Reflection</summary>
+<p>Compared with Project 1, this project added a publicly accessible web service hosted in the DMZ. I deployed another webpage using Debian and Docker with Nginx, configured port forwarding through NAT, and added firewall restrictions to control communication between network segments.</p>
+<p>The most challenging part was configuring the NAT rule and restrictive firewall rules. I also learned the importance of documenting firewall configurations before making changes, since an earlier screenshot helped me recover a rule I had accidentally removed.</p>
+<p>This project demonstrated how organizations use perimeter firewalls, NAT, port forwarding, and network segmentation to provide public access to selected services while protecting trusted internal systems. Hosting public-facing services in a DMZ and restricting communication with the LAN helps reduce the potential impact of a compromised service.</p>
+</details>
+</details>
+<details class="note">
+<summary>Project 3 - Forward and Reverse Proxy Traffic Control</summary>
+<h1 id="project-3-forward-and-reverse-proxy-traffic-control">Project #3 – Forward and Reverse Proxy Traffic Control</h1>
+<p>This project demonstrates the implementation of forward and reverse proxies using Docker and pfSense. The goal was to control outbound internet access, protect an internal web server, and improve visibility into HTTP traffic through application-layer filtering and logging.</p>
+<details class="note">
+<summary>Network Diagram and VM Connectivity</summary>
+<p>This section documents the network architecture and verifies connectivity between the virtual machines before deploying the proxy services.</p>
+<p><img alt="Project 3 Network Diagram" src="images/project-3/Screenshot1.png" /></p>
+<p><img alt="Project 3 VM Ping Connectivity" src="images/project-3/Screenshot2.png" /></p>
+</details>
+<details class="note">
+<summary>Task 1 – Deploy a Forward Proxy (Outbound Traffic)</summary>
+<p>A Squid forward proxy was deployed in Docker to manage internet traffic from internal LAN clients. The proxy listens on port 3128 and allows internal users to access external websites through a controlled connection.</p>
+<p>The Docker command used to deploy the Squid container was:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--name<span class="w"> </span>squid-container<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">TZ</span><span class="o">=</span>UTC<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-p<span class="w"> </span><span class="m">3128</span>:3128<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span>/root/squid:/etc/squid<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span>squid-logs:/var/log/squid<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span>squid-cache:/var/spool/squid<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ubuntu/squid:5.2-22.04_beta
+</code></pre></div>
+<p><strong>Squid Proxy Deployment</strong></p>
+<p><img alt="Squid Proxy Container" src="images/project-3/Screenshot3.png" /></p>
+<p>This screenshot shows the Squid proxy running in Docker. The container is active and listening on port 3128 so client computers can send internet traffic through it.</p>
+<p><strong>Successful Proxy Access</strong></p>
+<p><img alt="Successful Proxy Access" src="images/project-3/Screenshot4.png" /></p>
+<p>This screenshot shows my computer using the Squid proxy to visit example.com. The request passes through the proxy on port 3128, and the webpage loads successfully.</p>
+<p><strong>Blocked Website</strong></p>
+<p><img alt="Blocked Website" src="images/project-3/Screenshot5.png" /></p>
+<p>This screenshot demonstrates the proxy blocking Facebook. Since the domain is not allowed by the proxy configuration, Squid denies the request and displays an error.</p>
+<p><strong>Squid Proxy Logs</strong></p>
+<p><img alt="Squid Proxy Logs" src="images/project-3/Screenshot6.png" /></p>
+<p>This screenshot shows the Squid proxy logs. The logs record website requests and indicate whether traffic is allowed or blocked. In this example, example.com is allowed while Facebook is blocked.</p>
+<p><strong>Proxy Caching Demonstration</strong></p>
+<p><img alt="Squid Cache Logs" src="images/project-3/Screenshot7.png" /></p>
+<p>This screenshot shows Squid successfully caching content. The log entries transition from <code>TCP_REFRESH_MODIFIED</code> during the initial request to <code>TCP_MEM_HIT</code> on subsequent requests. This demonstrates that repeated requests were served from the cache instead of being retrieved again from the origin server.</p>
+<p>Getting the cache to appear correctly in the logs was one of the more difficult parts of this project. I had to add additional cache settings to the Squid configuration file inside the Debian Docker environment to get it working.</p>
+<p><img alt="Squid Cache Configuration" src="images/project-3/Screenshot8.png" /></p>
+</details>
+<details class="note">
+<summary>Task 2 – Deploy a Reverse Proxy (Inbound Traffic)</summary>
+<p>An NGINX reverse proxy was deployed to handle incoming requests from external clients and forward them to an internal backend web server. This setup allows external users to access the website through the reverse proxy without directly exposing the backend server.</p>
+<p><strong>External Website Access</strong></p>
+<p><img alt="External Website Access" src="images/project-3/Screenshot9.png" /></p>
+<p>This screenshot shows me accessing the website from outside the network. The reverse proxy receives my request, forwards it to the backend server, and the webpage loads successfully.</p>
+<p><strong>Reverse Proxy Access Logs</strong></p>
+<p><img alt="Reverse Proxy Logs" src="images/project-3/Screenshot10.png" /></p>
+<p>This screenshot shows the reverse proxy logs. They record external connections and show requests being forwarded to the backend server as the webpage loads.</p>
+</details>
+<details class="note">
+<summary>Task 3 – Demonstrate Traffic Flow</summary>
+<p>This task demonstrates that both outbound and inbound traffic pass through their respective proxy servers. The proxy logs provide evidence of how requests are handled.</p>
+<p><strong>Outbound Traffic Through the Forward Proxy</strong></p>
+<p><img alt="Outbound Proxy Traffic" src="images/project-3/Screenshot11.png" /></p>
+<p>This screenshot confirms that outbound client traffic is routed through Squid. Both successful and denied requests appear in the logs, demonstrating that the proxy is providing traffic filtering, logging, and access control.</p>
+<p><strong>Inbound Traffic Through the Reverse Proxy</strong></p>
+<p><img alt="Inbound Reverse Proxy Traffic" src="images/project-3/Screenshot12.png" /></p>
+<p><img alt="External Reverse Proxy Access" src="images/project-3/Screenshot13.png" /></p>
+<p>These screenshots show traffic coming from outside the network through the reverse proxy. I used SUNY Morrisville's VPN through FortiClient and entered the public IP address in my browser. The website loaded successfully, while the logs recorded my request. This provides evidence that the request passed through the reverse proxy to reach the backend web server.</p>
+<p><strong>Where Traffic Inspection Occurs</strong></p>
+<p>Inspection occurs at both proxy servers:</p>
+<ul>
+<li><strong>Forward Proxy (Squid):</strong> Inspects outbound requests from internal clients and can allow or block website requests before they reach the internet.</li>
+<li><strong>Reverse Proxy (NGINX):</strong> Handles inbound requests from external users and forwards them to the backend server, providing another layer of security and traffic control.</li>
+</ul>
+</details>
+<details class="note">
+<summary>Task 4 – Application-Layer Filtering</summary>
+<p>Application-layer filtering provides more detailed control over network traffic by examining information such as website domains and URLs.</p>
+<p><strong>Custom Proxy Error Message</strong></p>
+<p><img alt="Custom Proxy Error Message" src="images/project-3/Screenshot14.png" /></p>
+<p>This screenshot shows a custom error message configured for example.com. I originally attempted to create a custom message for Facebook, but ran into configuration issues. I used example.com instead to demonstrate the custom error page.</p>
+<p><strong>Layer 4 vs. Layer 7 Filtering</strong></p>
+<p><strong>Layer 4 filtering</strong> controls network traffic based on information such as IP addresses, protocols, and port numbers. It does not examine the actual application content being transmitted.</p>
+<p><strong>Layer 7 filtering</strong> examines application-level information, such as HTTP requests, website domains, and URLs. This allows more specific access controls, such as blocking individual websites rather than relying only on IP addresses or ports.</p>
+</details>
+<details class="note">
+<summary>Task 5 – Analysis and Reflection</summary>
+<p><strong>Why Use a Forward Proxy?</strong></p>
+<p>A forward proxy controls traffic going from users inside a network to the internet. It acts as an intermediary between the user and the destination website. This allows administrators to block certain websites, monitor browsing activity through logs, and improve security by restricting access to potentially harmful websites.</p>
+<p><strong>Why Use a Reverse Proxy?</strong></p>
+<p>A reverse proxy controls incoming traffic from outside the network to an internal server. It sits in front of the backend server and forwards requests to it. This helps protect the backend by preventing external users from connecting to it directly. It also provides a centralized point for managing incoming traffic and can improve reliability when handling multiple requests.</p>
+<p><strong>Advantages of Application-Level Inspection</strong></p>
+<p>Application-level inspection examines the actual content and details of network requests, such as the website or URL being requested. This provides more control than filtering based only on IP addresses or port numbers. Administrators can use it to restrict specific websites and improve network security.</p>
+<p><strong>Performance Impact of Caching</strong></p>
+<p>Caching can improve performance by saving copies of frequently requested content. When the same content is requested again, it may be served from the cache instead of being downloaded from the original server. This can reduce loading times and external network traffic.</p>
+<p>However, caching must be configured correctly. Improper cache configuration can introduce security risks, including cache poisoning, where an attacker attempts to place malicious or incorrect content into a cache.</p>
+<p><strong>Project Reflection</strong></p>
+<p>Overall, setting up the Squid proxy and blocking a domain were not too difficult. Getting the caching functionality to appear correctly in the logs was a real challenge. I eventually got it working by adding additional cache settings to the Squid configuration file inside the Debian Docker environment, as shown in the screenshots.</p>
+<p>The hardest part of this lab was getting the reverse proxy to work with external traffic. After working through the configuration during an office-hour meeting, I was able to get it functioning. Once the reverse proxy was working, the remaining parts of the lab were much easier to complete.</p>
+<p>This project helped me better understand how forward proxies, reverse proxies, application-layer filtering, logging, and caching can be used together to manage and secure network traffic.</p>
+</details>
+<details class="note">
+<summary>Grading Rubric</summary>
+<table>
+<thead>
+<tr>
+<th>Criteria</th>
+<th style="text-align: right;">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward Proxy Implementation</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>Reverse Proxy Implementation</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>Traffic Flow Demonstration</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Application-Level Filtering</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Documentation &amp; Analysis</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="note">
+<summary>Project 4 - Secure Web Resource Deployment with Cloudflare Zero Trust and Azure Authentication</summary>
+<h1 id="project-4-secure-web-resource-deployment-with-cloudflare-zero-trust-and-azure-authentication">Project #4 – Secure Web Resource Deployment with Cloudflare Zero Trust and Azure Authentication</h1>
+<p>This project demonstrates the implementation of a Zero Trust security model using Cloudflare Zero Trust and Microsoft Azure (Entra ID) authentication. The goal was to remove direct public exposure of an internal DMZ web resource and require identity verification before granting access.</p>
+<details class="note">
+<summary>Network Diagram and VM Connectivity</summary>
+<p>This section documents the existing three-interface network architecture and verifies connectivity between virtual machines before implementing Cloudflare Zero Trust.</p>
+<p><img alt="Project 4 Network Diagram" src="images/project-4/Screenshot1.png" /></p>
+<p><img alt="Project 4 VM Ping Connectivity" src="images/project-4/Screenshot2.png" /></p>
+</details>
+<details class="note">
+<summary>Task 1 – Prepare Internal Web Resource</summary>
+<p><strong>Confirm Internal Web Resource Functionality</strong></p>
+<p>The first step was confirming that the existing DMZ web resource was functioning internally.</p>
+<p><img alt="Internal DMZ Web Resource" src="images/project-4/Screenshot3.png" /></p>
+<p>This screenshot proves that my DMZ web resource was accessible internally from a Windows 10 client on the LAN network.</p>
+<p><strong>Remove Public NAT Exposure</strong></p>
+<p>I disabled the NAT port forwarding rules that were created in Projects 2 and 3. I chose to disable rather than delete them so they would remain available if needed for troubleshooting.</p>
+<p><img alt="Disabled NAT Port Forwarding Rules" src="images/project-4/Screenshot4.png" /></p>
+<p><strong>Verify the Resource Is No Longer Publicly Accessible</strong></p>
+<p>The following screenshots demonstrate that the internal web resource was no longer accessible through its public IP address after disabling the NAT port forwarding rules.</p>
+<p><img alt="Public IP Access Test" src="images/project-4/Screenshot5.png" /></p>
+<p><img alt="Public Access Verification" src="images/project-4/Screenshot6.png" /></p>
+</details>
+<details class="note">
+<summary>Task 2 – Implement Cloudflare Zero Trust Access</summary>
+<p><strong>Create a Cloudflare Zero Trust Application</strong></p>
+<p>I created an application in Cloudflare Zero Trust to control access to my internal web resource.</p>
+<p><img alt="Cloudflare Zero Trust Application" src="images/project-4/Screenshot7.png" /></p>
+<p><strong>Configure a Cloudflare Tunnel</strong></p>
+<p>I configured a Cloudflare Tunnel to provide a secure connection between Cloudflare and my internal web resource.</p>
+<p><img alt="Cloudflare Tunnel Configuration" src="images/project-4/Screenshot8.png" /></p>
+<p><strong>Publish the Internal Web Resource Through Cloudflare</strong></p>
+<p>I purchased the domain jessemcdanie.online through Namecheap and connected it to Cloudflare so the internal web resource could be published through Cloudflare.</p>
+<p><img alt="Custom Domain Published Through Cloudflare" src="images/project-4/Screenshot9.png" /></p>
+<p>Getting the domain configured and working properly with Cloudflare was one of the more difficult parts of this project.</p>
+</details>
+<details class="note">
+<summary>Task 3 – Integrate Azure (Entra ID) Authentication</summary>
+<p><strong>Configure Azure as an Identity Provider</strong></p>
+<p>I configured Microsoft Azure (Entra ID) as the identity provider for Cloudflare Zero Trust.</p>
+<p><img alt="Azure Identity Provider Configuration" src="images/project-4/Screenshot10.png" /></p>
+<p><strong>Require Azure Authentication Before Access</strong></p>
+<p>I configured the application to require users to authenticate through Azure before they could access the webpage.</p>
+<p><img alt="Azure Authentication Requirement" src="images/project-4/Screenshot11.png" /></p>
+<p><strong>Restrict Access to an Approved User</strong></p>
+<p>I created an access policy that restricts access to my account, mcdani978@morrisville.edu. This ensures that only the specified user is authorized to access the webpage.</p>
+<p><img alt="Authorized User Access Policy" src="images/project-4/Screenshot12.png" /></p>
+<p><strong>Demonstrate Authentication and Successful Access</strong></p>
+<p>The following screenshots document the authentication process and successful access to the protected webpage.</p>
+<p><img alt="Azure Login Demonstration" src="images/project-4/Screenshot13.png" /></p>
+<p><img alt="Authentication Demonstration" src="images/project-4/Screenshot14.png" /></p>
+<p><img alt="Successful Access Demonstration" src="images/project-4/Screenshot15.png" /></p>
+<p><img alt="Cloudflare Access Verification" src="images/project-4/Screenshot16.png" /></p>
+<p><img alt="Authenticated Web Resource" src="images/project-4/Screenshot17.png" /></p>
+<p><img alt="Successful Application Access" src="images/project-4/Screenshot18.png" /></p>
+<p><img alt="Authenticated Session" src="images/project-4/Screenshot19.png" /></p>
+<p><strong>Demonstrate Access Denial for an Unauthorized User</strong></p>
+<p><img alt="Unauthorized User Access Denied" src="images/project-4/Screenshot20.png" /></p>
+<p>This screenshot demonstrates that an unauthorized user is denied access to the protected webpage.</p>
+</details>
+<details class="note">
+<summary>Task 4 – Zero Trust Policy Enforcement</summary>
+<p><strong>Email Domain and User Restriction</strong></p>
+<p>I created an email-based access policy that restricts access exclusively to mcdani978@morrisville.edu.</p>
+<p><img alt="Email-Based Access Policy" src="images/project-4/Screenshot21.png" /></p>
+<p><strong>Why This Improves Security</strong></p>
+<p>This policy improves security because only users specifically approved by the administrator can access the webpage. Unauthorized users cannot access the resource simply by knowing its address.</p>
+<p><strong>How This Differs from Firewall-Only Access Control</strong></p>
+<p>A Cloudflare policy restricting access by email ensures identity-based control at the edge, whereas firewall-only access controls traffic based solely on IP or network parameters without verifying who the user actually is.</p>
+</details>
+<details class="note">
+<summary>Task 5 – Security Architecture Analysis and Reflection</summary>
+<p><strong>How Zero Trust Differs from NAT Exposure</strong></p>
+<p>Zero Trust only allows approved users to access a resource after verifying their identity. NAT exposure provides a way to reach an internal server through a public address, but it does not independently verify who is using the service.</p>
+<p><strong>Benefits of Identity-Based Access Control</strong></p>
+<p>Identity-based access control allows administrators to manage access based on who users are. This ensures that only approved individuals can access a system rather than allowing access to anyone who knows the network information.</p>
+<p><strong>Advantages of Removing Public IP Exposure</strong></p>
+<p>Removing public IP exposure keeps internal servers from being directly reachable from the internet. It forces access through secure gateways such as Cloudflare, where access policies can verify who is allowed in. This reduces direct exposure to potential attacks and ensures that only authenticated users can reach the service.</p>
+<p><strong>Trade-Offs</strong></p>
+<p>Using a cloud provider means relying on that provider to maintain availability and security. Routing traffic through Cloudflare can also introduce additional latency. If the cloud service experiences downtime or other problems, users may temporarily lose access to the protected resource.</p>
+<p><strong>Project Reflection</strong></p>
+<p>I struggled through several parts of this homework. Initially, I tried to find a free domain and came across Duck DNS. I created a domain through Duck DNS and attempted to configure it with Cloudflare, but eventually discovered that the setup would not work. I decided to purchase a domain through Namecheap for $0.98 instead: jessemcdanie.online. I then ran into several issues configuring the domain to work properly with Cloudflare.</p>
+<p>I also had trouble getting Cloudflare tunneling to work with the Debian Docker environment, but after troubleshooting, I was eventually able to get it running.</p>
+<p>The most challenging part of the lab was getting an application deployed through Azure to work with Cloudflare. I encountered a token issue and had difficulty identifying the cause. To investigate, I deployed a Kali Linux virtual machine and used Burp Suite to capture and inspect network traffic, which helped me narrow down the problem. I also collected logs and used the testing tools in Cloudflare's Identity Provider settings to investigate further.</p>
+<p>Eventually, I discovered that the redirect URL in Azure had been configured as a single-page application instead of a web application. After correcting that setting, the website finally worked, and I was able to successfully authenticate and gain access. It was incredibly rewarding to finally get everything working after spending so much time troubleshooting.</p>
+<p>One of the biggest security improvements in this lab was the authentication and access control provided by Cloudflare. It allows administrators to decide exactly who is permitted to access an application, rather than leaving it openly accessible to potential threats online. Zero Trust also scales well in larger organizations because access to many users and applications can be managed centrally through a single system.</p>
+</details>
+<details class="note">
+<summary>Grading Rubric</summary>
+<table>
+<thead>
+<tr>
+<th>Criteria</th>
+<th style="text-align: right;">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web Resource Preparation</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Cloudflare Zero Trust Implementation</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>Azure Authentication Integration</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>Zero Trust Policy Enforcement</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Architecture &amp; Security Analysis</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Documentation &amp; Submission</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="note">
+<summary>Project 5 - Site-to-Site VPN Implementation Between Headquarters and Branch</summary>
+<h1 id="project-5-site-to-site-vpn-implementation-between-headquarters-and-branch">Project #5 – Site-to-Site VPN Implementation Between Headquarters and Branch</h1>
+<p>This project demonstrates the implementation of a Site-to-Site VPN connection between an existing Headquarters (HQ) network and a newly deployed Branch network. Using pfSense firewalls and IPsec, I established an encrypted connection that allows Branch devices to securely communicate with the Headquarters LAN and DMZ networks. The goal was to provide secure remote connectivity and allow Branch clients to access the existing Nginx web resource hosted in the Headquarters DMZ.</p>
+<details class="note">
+<summary>1. Updated Network Diagram</summary>
+<p>This section documents the updated network architecture, including the existing Headquarters infrastructure and the newly created Branch network. The diagram shows the VPN endpoints, network interfaces, subnets, and traffic flow between the Branch and Headquarters DMZ.</p>
+<p><img alt="Project 5 Updated Network Diagram" src="images/project-5/Screenshot1.png" /></p>
+</details>
+<details class="note">
+<summary>2. Branch Site Configuration</summary>
+<p><strong>Branch Network Addressing</strong></p>
+<p>I created a new Branch site using a pfSense firewall and a Windows 11 client. The Branch network uses its own addressing scheme so it does not overlap with the existing Headquarters networks.</p>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Interface</th>
+<th>IP Address</th>
+<th>Subnet</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Branch pfSense</td>
+<td>WAN</td>
+<td>136.204.37.28</td>
+<td>/24</td>
+<td>VPN endpoint</td>
+</tr>
+<tr>
+<td>Branch pfSense</td>
+<td>LAN</td>
+<td>176.16.1.1</td>
+<td>/30</td>
+<td>Branch gateway</td>
+</tr>
+<tr>
+<td>Branch Windows 11 Client</td>
+<td>NIC</td>
+<td>176.16.1.2</td>
+<td>/30</td>
+<td>Test host VM</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Branch WAN and LAN Configuration</strong></p>
+<p><img alt="Branch WAN and LAN Interface Configuration" src="images/project-5/Screenshot2.png" /></p>
+<p><strong>Addressing Decisions</strong></p>
+<p>I configured the Branch network with separate WAN and LAN addresses to prevent conflicts with the Headquarters network. The WAN interface uses 136.204.37.28 so the Branch firewall can communicate over the internet and establish the VPN tunnel.</p>
+<p>The Branch LAN uses the 176.16.1.0/30 subnet. This small network provides addresses for the Branch firewall and its Windows 11 test client while keeping the Branch network separate from Headquarters.</p>
+</details>
+<details class="note">
+<summary>3. Site-to-Site VPN Configuration</summary>
+<p><strong>VPN Type and Configuration</strong></p>
+<p>I selected IPsec for the Site-to-Site VPN because it is supported by pfSense and provides encrypted communication between the two firewalls.</p>
+<p>I configured the tunnel using IKEv2 and a pre-shared key for authentication. AES encryption and SHA256 were used to protect the VPN connection. The Phase 2 configuration includes the Headquarters LAN, server network, and DMZ network so the Branch can communicate with the required resources.</p>
+<p><strong>Branch IPsec Configuration</strong></p>
+<p>The following screenshot shows the IPsec configuration on the Branch pfSense firewall.</p>
+<p><img alt="Branch IPsec VPN Configuration" src="images/project-5/Screenshot3.png" /></p>
+<p><strong>Headquarters IPsec Configuration</strong></p>
+<p>The following screenshot shows the corresponding IPsec configuration on the Headquarters pfSense firewall.</p>
+<p><img alt="Headquarters IPsec VPN Configuration" src="images/project-5/Screenshot4.png" /></p>
+<p><strong>Branch Tunnel Status</strong></p>
+<p><img alt="Branch IPsec Tunnel Status" src="images/project-5/Screenshot5.png" /></p>
+<p><strong>Headquarters Tunnel Status</strong></p>
+<p><img alt="Headquarters IPsec Tunnel Status" src="images/project-5/Screenshot6.png" /></p>
+<p><strong>Encryption and Authentication</strong></p>
+<p>I used a pre-shared key so both firewalls could authenticate each other before establishing the VPN connection. AES encryption protects the data traveling through the tunnel, while SHA256 provides cryptographic integrity. These settings help protect communication between the two sites while traffic travels across public infrastructure.</p>
+</details>
+<details class="note">
+<summary>4. Firewall Rules and Routing</summary>
+<p><strong>Headquarters IPsec Firewall Rules</strong></p>
+<p><img alt="Headquarters IPsec Firewall Rules" src="images/project-5/Screenshot7.png" /></p>
+<p><strong>Branch IPsec Firewall Rules</strong></p>
+<p><img alt="Branch IPsec Firewall Rules" src="images/project-5/Screenshot8.png" /></p>
+<p><strong>Allowed Traffic</strong></p>
+<p>The firewall rules allow the Branch and Headquarters networks to communicate over the VPN in a controlled way. The Branch is allowed to access the Headquarters LAN client and server networks and send ping requests to test connectivity.</p>
+<p>The Branch is also allowed to access specific services in the Headquarters DMZ, including HTTP, HTTPS, and the Nginx website on port 4321. Traffic that is not specifically permitted remains blocked by the default deny rule.</p>
+<p><strong>Headquarters Outbound NAT Configuration</strong></p>
+<p><img alt="Headquarters Outbound NAT Configuration" src="images/project-5/Screenshot9.png" /></p>
+<p><strong>Branch Outbound NAT Configuration</strong></p>
+<p><img alt="Branch Outbound NAT Configuration" src="images/project-5/Screenshot10.png" /></p>
+<p><strong>Confirming VPN Traffic Does Not Use WAN NAT</strong></p>
+<p>These screenshots show the outbound NAT configurations on both firewalls. VPN subnet traffic is routed through IPsec without requiring WAN NAT translation for communication between the Branch and Headquarters networks.</p>
+</details>
+<details class="note">
+<summary>5. VPN Connectivity Validation</summary>
+<p><strong>vmPing Connectivity Testing</strong></p>
+<p>I used vmPing to verify connectivity between the Branch LAN and the Headquarters networks. These tests helped confirm that devices at the two sites could communicate through the established VPN tunnel.</p>
+<p><img alt="Branch and Headquarters vmPing Connectivity Testing" src="images/project-5/Screenshot11.png" /></p>
+<p><strong>Branch Access to the Headquarters DMZ Web Resource</strong></p>
+<p>I tested access to the existing Nginx web resource hosted in the Headquarters DMZ from a client on the Branch network. This confirmed that the Branch could reach the Headquarters web service through the VPN.</p>
+<p><img alt="Branch Client Accessing Headquarters DMZ Web Resource" src="images/project-5/Screenshot12.png" /></p>
+<p><strong>Verifying IPsec Tunnel Traffic at the Branch</strong></p>
+<p>The following screenshot shows the IPsec tunnel status from the Branch firewall. The Phase 2 byte counters increase during communication between the Branch and Headquarters, demonstrating that traffic is passing through the tunnel.</p>
+<p><img alt="Branch IPsec Traffic Counters" src="images/project-5/Screenshot13.png" /></p>
+<p><strong>Verifying IPsec Tunnel Traffic at Headquarters</strong></p>
+<p>This screenshot shows the corresponding tunnel status from the Headquarters firewall. The increasing Phase 2 byte counters provide additional confirmation that the VPN is carrying traffic between both sites.</p>
+<p><img alt="Headquarters IPsec Traffic Counters" src="images/project-5/Screenshot14.png" /></p>
+</details>
+<details class="note">
+<summary>6. Troubleshooting and Project Reflection</summary>
+<p><strong>Phase 1 and Phase 2 Configuration Issues</strong></p>
+<p>At the beginning of the lab, I made several mistakes while configuring Phase 1 and Phase 2 for IPsec. In Phase 2, I initially entered the remote subnets using the LAN and WAN addresses of the actual Headquarters firewall. After troubleshooting, I realized that the remote networks needed to be the client and server networks connected to the LAN router, along with the DMZ network connected to the DMZ router.</p>
+<p>I also learned that the Phase 2 network definitions on the Headquarters and Branch firewalls needed to match each other correctly. After correcting those settings, the VPN configuration started working properly.</p>
+<p><strong>Firewall Rule Conflicts</strong></p>
+<p>I also encountered firewall problems that prevented traffic from passing between the Branch and Headquarters networks. At one point, devices could not ping each other, and I temporarily added an allow-all rule to help identify where traffic was being blocked.</p>
+<p>I discovered that some traffic was only permitted in one direction, so I needed to add rules to allow the required communication in both directions. Some rules were also too restrictive and did not allow protocols such as ICMP, which was necessary for ping testing.</p>
+<p>I also had to make sure the firewall rules were in the correct order so that permitted traffic was not blocked by the default deny rule. After correcting the rules and network definitions, communication through the VPN worked as expected.</p>
+<p><strong>What I Would Improve in a Real Enterprise Deployment</strong></p>
+<p>In a real enterprise environment, I would organize the firewall rules more carefully and allow only the exact traffic required for business operations. I would also make the rules more granular to provide better control over which devices and services can communicate.</p>
+<p>I would consider using an enterprise firewall platform with more advanced management features, especially in an environment with a large number of firewall rules and multiple sites.</p>
+<p><strong>Project Reflection</strong></p>
+<p>This project helped me understand how Site-to-Site VPN connections can securely connect geographically separate networks. I gained hands-on experience configuring IPsec, matching Phase 1 and Phase 2 settings, creating firewall rules, and troubleshooting routing and connectivity problems.</p>
+<p>One of the biggest lessons was that establishing a VPN tunnel is only part of the process. The correct network definitions, routing, and firewall permissions are also necessary for devices at each site to communicate successfully.</p>
+<p>Overall, this lab demonstrated how an organization can extend its existing network to a new branch office while maintaining secure access to internal resources such as a Headquarters DMZ web server.</p>
+</details>
+<details class="note">
+<summary>7. Grading Rubric</summary>
+<table>
+<thead>
+<tr>
+<th>Criteria</th>
+<th style="text-align: right;">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Branch Network Setup</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>VPN Tunnel Setup (Encrypted &amp; Stable)</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>DMZ Resource Access Over VPN</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Connectivity Validation (vmPing &amp; Testing)</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Documentation &amp; Diagram</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="note">
+<summary>Project 6 - Securely Connecting On-Premises LAN to Azure Cloud via Site-to-Site VPN</summary>
+<h1 id="project-6-securely-connecting-on-premises-lan-to-azure-cloud-via-site-to-site-vpn-100-pts">Project #6: Securely Connecting On-Premises LAN to Azure Cloud via Site-to-Site VPN (100 pts)</h1>
+<p>This project demonstrates a hybrid network connecting an existing on-premises environment to Microsoft Azure using an encrypted site-to-site IPsec VPN. The implementation reuses the existing pfSense infrastructure and provides secure access to an Azure-hosted virtual machine and web service without exposing Remote Desktop to the public internet.</p>
+<details class="note">
+<summary>1. Hybrid Network Diagram</summary>
+<p>This diagram shows the existing on-premises LAN and DMZ, pfSense firewall, encrypted VPN tunnel, Azure Virtual Network, Azure VPN Gateway, and Azure virtual machine.</p>
+<p><img alt="Project 6 Hybrid Network Diagram" src="images/project-6/Screenshot1.png" /></p>
+</details>
+<details class="note">
+<summary>2. Azure Configuration</summary>
+<p>This section documents the Azure networking infrastructure created to support the site-to-site VPN connection.</p>
+<p><strong>Virtual Network (VNet)</strong></p>
+<p><img alt="Azure Virtual Network" src="images/project-6/Screenshot2.png" /></p>
+<p><strong>VNet Subnets</strong></p>
+<p><img alt="Azure Subnets" src="images/project-6/Screenshot3.png" /></p>
+<p><strong>Azure VPN Gateway</strong></p>
+<p><img alt="Azure VPN Gateway" src="images/project-6/Screenshot4.png" /></p>
+<p><strong>Local Network Gateway</strong></p>
+<p><img alt="Azure Local Network Gateway" src="images/project-6/Screenshot5.png" /></p>
+<p><strong>Network Security Group (NSG) Rules</strong></p>
+<p><img alt="Azure NSG Rules" src="images/project-6/Screenshot6.png" /></p>
+<p>The Azure VNet uses the address space <code>10.3.0.0/16</code>. The Azure VM is located at <code>10.3.0.4</code>. The Local Network Gateway represents the on-premises network, allowing Azure to identify and route traffic through the VPN connection.</p>
+</details>
+<details class="note">
+<summary>3. Site-to-Site VPN Configuration</summary>
+<p>The site-to-site VPN connects the existing pfSense firewall to the Azure VPN Gateway using IPsec.</p>
+<p><strong>pfSense IPsec Configuration</strong></p>
+<p><img alt="pfSense IPsec Configuration" src="images/project-6/Screenshot7.png" /></p>
+<p><strong>VPN Tunnel Status</strong></p>
+<p><img alt="VPN Tunnel Status" src="images/project-6/Screenshot8.png" /></p>
+<p><strong>Encryption and Authentication</strong></p>
+<p>The VPN uses AES256 encryption to protect data traveling between the on-premises network and Azure. SHA256 provides integrity checking to help ensure data is not modified during transmission. A pre-shared key is used for authentication so both VPN endpoints can verify each other before establishing the connection.</p>
+</details>
+<details class="note">
+<summary>4. Secure Access Validation</summary>
+<p>This section demonstrates access to Azure resources from the on-premises network through the VPN tunnel.</p>
+<p><strong>Remote Desktop Connection to Azure VM</strong></p>
+<p><img alt="RDP Session from On-Premises LAN" src="images/project-6/Screenshot9.png" /></p>
+<p><strong>Azure-Hosted Web Service</strong></p>
+<p><img alt="Azure Web Service" src="images/project-6/Screenshot10.png" /></p>
+<p><strong>Network Security Group - RDP Access Restrictions</strong></p>
+<p><img alt="NSG RDP Restrictions" src="images/project-6/Screenshot11.png" /></p>
+<p>The NSG rules restrict inbound Remote Desktop traffic on TCP port 3389 to the private network <code>192.168.0.0/16</code>. This prevents unrestricted public internet access to RDP.</p>
+<p><strong>Testing RDP from a Personal Computer</strong></p>
+<p><img alt="Public RDP Access Test" src="images/project-6/Screenshot12.png" /></p>
+<p>This test demonstrates that Remote Desktop is not accessible through the public internet. Access is intended to occur through the private VPN connection.</p>
+<p><strong>Additional NSG Rules</strong></p>
+<p><img alt="Additional NSG Rules" src="images/project-6/Screenshot13.png" /></p>
+</details>
+<details class="note">
+<summary>5. Connectivity Testing and Routing</summary>
+<p><strong>vmPing Connectivity Results</strong></p>
+<p><img alt="vmPing Results" src="images/project-6/Screenshot14.png" /></p>
+<p><strong>Azure-to-On-Premises Reachability</strong></p>
+<p><img alt="Azure to On-Premises Reachability" src="images/project-6/Screenshot15.png" /></p>
+<p><strong>Routing Behavior</strong></p>
+<p>The on-premises and Azure networks communicate through the encrypted VPN tunnel. When a device on the on-premises LAN sends traffic to Azure, pfSense routes the traffic through the VPN instead of sending it directly across the public internet.</p>
+<p>Azure receives the traffic within its virtual network (<code>10.3.0.0/16</code>) and delivers it to the appropriate destination, such as the virtual machine at <code>10.3.0.4</code>.</p>
+<p>This allows the two networks to communicate as connected private environments while maintaining separate IP address ranges.</p>
+</details>
+<details class="note">
+<summary>6. Security and Architecture Analysis</summary>
+<p><strong>Benefits of a Hybrid Cloud VPN</strong></p>
+<p>A hybrid cloud VPN allows an on-premises network and Azure to communicate securely through an encrypted tunnel instead of relying on publicly exposed services. This protects traffic traveling between networks such as <code>192.168.0.0/16</code> and <code>10.3.0.0/16</code>.</p>
+<p>It also allows users to access Azure resources, including the virtual machine at <code>10.3.0.4</code>, as though they were connected to a private network. Organizations can retain important local infrastructure while using cloud resources for additional storage, computing power, and application hosting.</p>
+<p><strong>Risks of Exposing RDP Publicly</strong></p>
+<p>Exposing Remote Desktop Protocol (RDP) to the public internet creates an opportunity for unauthorized users to attempt connections and attack the system. Restricting TCP port 3389 to trusted private networks and VPN traffic reduces this exposure.</p>
+<p><strong>Like-Device VPN vs. Dissimilar-Device VPN</strong></p>
+<p>In Project 5, the VPN connected two pfSense firewalls using IPsec. Because both endpoints used the same platform, their Phase 1, Phase 2, and encryption settings were configured in similar interfaces.</p>
+<p>Project 6 uses a dissimilar-device VPN connection between pfSense and the Microsoft Azure VPN Gateway. Azure manages some networking and gateway functions differently, while pfSense requires its own manual configuration. Both sides still need matching VPN parameters, but the settings are managed through two different platforms.</p>
+<p>This makes Project 6 more representative of real-world hybrid cloud environments, where organizations connect traditional network infrastructure to cloud networking services.</p>
+<p><strong>Trade-Offs of a Hybrid Design</strong></p>
+<p>A hybrid network provides access to cloud resources while allowing an organization to maintain its existing on-premises infrastructure. However, it introduces additional complexity because administrators must manage both local firewall settings and Azure networking resources.</p>
+<p>Troubleshooting can also become more difficult because problems may involve routing, VPN configuration, gateway provisioning, or cloud firewall rules.</p>
+</details>
+<details class="note">
+<summary>7. Troubleshooting and Project Reflection</summary>
+<p><strong>Campus Network and DNS Problems</strong></p>
+<p>The lab was especially challenging because campus network and Cloudflare issues affected the virtual machine environments. My hosted website also became unavailable during this period.</p>
+<p>I eventually discovered that the DNS settings on my Debian Docker environment had changed. I corrected the DNS configuration by editing <code>/etc/resolv.conf</code> using nano. Finding the cause took considerable troubleshooting.</p>
+<p><strong>Azure Region Restrictions</strong></p>
+<p>At the beginning of the Azure setup, I encountered a location policy that prevented me from creating resources in East US. Other students had success using East US 2, while I eventually got the resources working by selecting North Central US.</p>
+<p><strong>VPN Connection and WAN IP Issues</strong></p>
+<p>Initially, the VPN tunnel between pfSense and Azure showed a status of "Not connected." The Phase 1 and Phase 2 settings did not fully match between the two endpoints.</p>
+<p>Another issue involved the WAN/public IP address configured in pfSense and Azure. After correcting the WAN IP to <code>135.232.229.207</code>, the tunnel began establishing properly.</p>
+<p>Later, campus network disruptions caused the WAN address to change again. I had to identify the new address and update the Azure configuration. Once the correct WAN IP was entered, vmPing connectivity finally worked.</p>
+<p><strong>Phase 2 and Routing Problems</strong></p>
+<p>I also experienced routing issues when attempting to reach the Azure VM at <code>10.3.0.4</code>. The traffic selectors and subnet ranges were not aligned correctly between the on-premises network (<code>192.168.0.0/16</code>) and Azure (<code>10.3.0.0/16</code>).</p>
+<p>Phase 2 encryption and Perfect Forward Secrecy (PFS) settings also required adjustment to match Azure. After correcting the settings to use AES256, SHA256, and the appropriate PFS configuration, traffic began passing through the tunnel.</p>
+<p><strong>Reflection</strong></p>
+<p>This was one of the most challenging projects because it involved coordinating an existing on-premises network with a separate cloud networking environment. I learned how important it is to verify public IP addresses, routing, subnet configurations, encryption settings, and firewall rules on both sides of a VPN connection.</p>
+<p>The experience also showed me how real-world hybrid cloud environments can be difficult to troubleshoot when problems occur across multiple systems and platforms.</p>
+</details>
+<details class="note">
+<summary>Grading Rubric</summary>
+<table>
+<thead>
+<tr>
+<th>Criteria</th>
+<th style="text-align: right;">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network &amp; Azure Infrastructure Configuration</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>VPN Tunnel Setup (Encrypted &amp; Stable)</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>Secure Azure Service Access (No Public RDP)</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Connectivity Validation</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Documentation &amp; Diagram</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+<details class="note">
+<summary>Project 7 - Centralized Authentication with RADIUS and Remote Access VPN</summary>
+<h1 id="project-7-centralized-authentication-with-radius-and-remote-access-vpn">Project #7: Centralized Authentication with RADIUS and Remote Access VPN</h1>
+<details class="note">
+<summary>1. Updated Network Diagram</summary>
+<p>This diagram shows the on-premises LAN, DMZ, pfSense firewall, NPS server, VPN clients, and the traffic paths used throughout the project.</p>
+<p><img alt="Project 7 Network Diagram" src="images/project-7/Screenshot1.png" /></p>
+</details>
+<details class="note">
+<summary>2. Microsoft NPS (RADIUS) Configuration</summary>
+<p><strong>RADIUS Client Configuration</strong></p>
+<p>This screenshot shows pfSense configured as a RADIUS client on the NPS server.</p>
+<p><img alt="RADIUS Client Configuration" src="images/project-7/Screenshot2.png" /></p>
+<p><strong>Network Policy Configuration</strong></p>
+<p>The following screenshots document the NPS network policies used to control VPN authentication and access.</p>
+<p><img alt="NPS Network Policy 1" src="images/project-7/Screenshot3.png" /></p>
+<p><img alt="NPS Network Policy 2" src="images/project-7/Screenshot4.png" /></p>
+<p><img alt="NPS Network Policy 3" src="images/project-7/Screenshot5.png" /></p>
+<p><strong>Policy Logic</strong></p>
+<p>This policy controls who is allowed to connect to the VPN. Only users in the Morrisville VPN users group can successfully authenticate and gain access. If a user is not in that group, the connection is denied automatically.</p>
+<p><strong>Successful RADIUS Authentication Test</strong></p>
+<p>The OpenVPN GUI was not working correctly, so I performed the connection test through Command Prompt instead.</p>
+<p><img alt="RADIUS Authentication Test" src="images/project-7/Screenshot6.png" /></p>
+<p><img alt="Successful RADIUS Authentication" src="images/project-7/Screenshot7.png" /></p>
+<p><strong>NPS Event Viewer Confirmation</strong></p>
+<p>Event ID 6272 in the NPS server's Event Viewer confirms a successful network access authentication.</p>
+<p><img alt="NPS Event Viewer Successful Authentication" src="images/project-7/Screenshot8.png" /></p>
+</details>
+<details class="note">
+<summary>3. pfSense RADIUS Integration (Administrative Authentication)</summary>
+<p><strong>RADIUS Server Configuration</strong></p>
+<p>This screenshot shows the RADIUS server configured in pfSense.</p>
+<p><img alt="pfSense RADIUS Server Configuration" src="images/project-7/Screenshot9.png" /></p>
+<p><strong>Authentication Manager Settings</strong></p>
+<p>These settings configure pfSense to use RADIUS for administrative authentication while retaining the local administrator account as a backup.</p>
+<p><img alt="pfSense Authentication Manager" src="images/project-7/Screenshot10.png" /></p>
+<p><strong>Successful Administrative Login</strong></p>
+<p>This screenshot demonstrates a successful pfSense administrative login using RADIUS credentials.</p>
+<p><img alt="Successful RADIUS Administrative Login" src="images/project-7/Screenshot11.png" /></p>
+<p><strong>Successful VPN Login</strong></p>
+<p>The OpenVPN GUI was not working correctly, so I used Command Prompt to establish the VPN connection.</p>
+<p><img alt="Successful VPN Login" src="images/project-7/Screenshot12.png" /></p>
+<p><strong>Failed VPN Login</strong></p>
+<p>This screenshot demonstrates a failed VPN login attempt using Command Prompt.</p>
+<p><img alt="Failed VPN Login" src="images/project-7/Screenshot13.png" /></p>
+</details>
+<details class="note">
+<summary>4. Remote Access VPN Configuration</summary>
+<p><strong>VPN Server Settings</strong></p>
+<p>The following screenshots document the OpenVPN server configuration on pfSense.</p>
+<p><img alt="OpenVPN Server Configuration 1" src="images/project-7/Screenshot14.png" /></p>
+<p><img alt="OpenVPN Server Configuration 2" src="images/project-7/Screenshot15.png" /></p>
+<p><img alt="OpenVPN Server Configuration 3" src="images/project-7/Screenshot16.png" /></p>
+<p><img alt="OpenVPN Server Configuration 4" src="images/project-7/Screenshot17.png" /></p>
+<p><img alt="OpenVPN Server Configuration 5" src="images/project-7/Screenshot18.png" /></p>
+<p><img alt="OpenVPN Server Configuration 6" src="images/project-7/Screenshot19.png" /></p>
+<p><img alt="OpenVPN Server Configuration 7" src="images/project-7/Screenshot20.png" /></p>
+<p><img alt="OpenVPN Server Configuration 8" src="images/project-7/Screenshot21.png" /></p>
+<p><img alt="OpenVPN Server Configuration 9" src="images/project-7/Screenshot22.png" /></p>
+<p><img alt="OpenVPN Server Configuration 10" src="images/project-7/Screenshot23.png" /></p>
+<p><img alt="OpenVPN Server Configuration 11" src="images/project-7/Screenshot24.png" /></p>
+<p><strong>RADIUS Authentication Integration</strong></p>
+<p>This screenshot documents the integration between the OpenVPN server and RADIUS authentication.</p>
+<p><img alt="OpenVPN RADIUS Integration" src="images/project-7/Screenshot25.png" /></p>
+<p><strong>Client Profile Setup</strong></p>
+<p>These screenshots show the client profile setup used to connect to the remote access VPN.</p>
+<p><img alt="VPN Client Profile 1" src="images/project-7/Screenshot26.png" /></p>
+<p><img alt="VPN Client Profile 2" src="images/project-7/Screenshot27.png" /></p>
+<p><img alt="VPN Client Profile 3" src="images/project-7/Screenshot28.png" /></p>
+<p><strong>Encrypted VPN Connection</strong></p>
+<p>This screenshot provides evidence of the established encrypted VPN connection.</p>
+<p><img alt="Encrypted VPN Connection" src="images/project-7/Screenshot29.png" /></p>
+</details>
+<details class="note">
+<summary>5. Network Segmentation and Access Control Validation</summary>
+<p><strong>VPN Access to the DMZ Resource</strong></p>
+<p>This screenshot demonstrates a VPN user accessing the required DMZ resource.</p>
+<p><img alt="VPN Access to DMZ Resource" src="images/project-7/Screenshot30.png" /></p>
+<p><strong>Controlled LAN Access</strong></p>
+<p>The VPN configuration permits the <code>vpnuser</code> account to access the LAN server network while restricting access to the LAN endpoint/user network. This demonstrates network segmentation and ensures that VPN users only reach authorized resources while being isolated from endpoint/user subnets to reduce lateral movement risk.</p>
+<p><img alt="Controlled LAN Access" src="images/project-7/Screenshot31.png" /></p>
+<p><strong>Firewall Rule Configuration</strong></p>
+<p>This screenshot documents the firewall rules used to control VPN traffic and enforce the intended network access restrictions.</p>
+<p><img alt="VPN Firewall Rules" src="images/project-7/Screenshot32.png" /></p>
+</details>
+<details class="note">
+<summary>6. Security Analysis</summary>
+<p><strong>Benefits of Centralized Authentication</strong></p>
+<p>Centralized authentication is useful because logins are checked in one place. It makes it easier to control who can access the network and quickly disable accounts when access is no longer needed. It also keeps account management organized instead of spreading accounts across individual systems.</p>
+<p><strong>Risks of Local-Only Accounts</strong></p>
+<p>If every device has its own user accounts, account management becomes difficult. Old accounts may not be removed, and users could retain access after they should no longer have it. Local-only accounts also make it harder to track and manage access consistently.</p>
+<p><strong>Split Tunneling vs. Full Tunneling</strong></p>
+<p>Split tunneling allows users to access the internet normally while also using the VPN, but it can be less secure because not all traffic passes through the organization's firewall. Full tunneling sends all traffic through the VPN, allowing network security rules to inspect and control that traffic.</p>
+<p><strong>Why RADIUS Improves Auditability</strong></p>
+<p>RADIUS provides centralized authentication records, including information about successful and failed login attempts. These logs make it easier to investigate access problems and identify authentication activity.</p>
+</details>
+<details class="note">
+<summary>7. Troubleshooting and Project Reflection</summary>
+<p><strong>NPS Policy and Group Membership Issues</strong></p>
+<p>One of the biggest challenges was configuring the NPS policies correctly. I initially had trouble logging into pfSense with the VPN users' credentials. Even though VPN authentication was successful, pfSense displayed an error saying the user did not have access to the page.</p>
+<p>I eventually discovered that the NPS policy needed a Class attribute matching the group name. Without that attribute, a user belonging to the group could authenticate but still fail to receive the expected administrative access. A reference photo I had taken helped me identify the missing setting.</p>
+<p><strong>OpenVPN GUI Issues</strong></p>
+<p>The OpenVPN GUI provided by pfSense was not working correctly, so I established the VPN connection through Command Prompt instead.</p>
+<p>I downloaded the inline configuration file from pfSense, placed it in the OpenVPN client configuration folder, and removed the old configuration. I then opened the configuration file in Notepad and removed the <code>inline configuration</code> line.</p>
+<p>I opened Command Prompt as an administrator and navigated to the OpenVPN installation directory:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="s2">"C:\\Program Files\\OpenVPN\\bin"</span>
+</code></pre></div>
+<p>I then started the VPN connection using the configuration file:</p>
+<div class="highlight"><pre><span></span><code><span class="n">openvpn</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-config</span> <span class="s2">"C:\\Users\\admin\\OpenVPN\\config\\pfSense-UDP4-1194-administrator.ovpn"</span>
+</code></pre></div>
+<p>This allowed me to establish the VPN connection without relying on the GUI.</p>
+<p><strong>Firewall and Connectivity Issues</strong></p>
+<p>Configuring the appropriate firewall rules was another challenge. The rules needed to allow VPN users to reach authorized resources while restricting access to other network segments. Testing and adjusting the rules helped me understand how network segmentation and access policies work together.</p>
+<p><strong>Lessons Learned</strong></p>
+<p>This was the most challenging project I completed in CITA 375. Many settings had to match correctly for authentication and connectivity to work. I learned how NPS policies, RADIUS attributes, pfSense authentication, OpenVPN configuration, and firewall rules work together.</p>
+<p>I also learned the importance of troubleshooting methodically and documenting configurations. Despite the difficulties with the OpenVPN GUI and NPS policy settings, I was able to establish the VPN connection and demonstrate centralized authentication and controlled network access.</p>
+</details>
+<details class="note">
+<summary>8. Grading Rubric</summary>
+<table>
+<thead>
+<tr>
+<th>Criteria</th>
+<th style="text-align: right;">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microsoft NPS Configuration</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>pfSense RADIUS Admin Authentication</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>VPN Deployment with RADIUS</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>Segmentation &amp; Resource Access Control</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Documentation &amp; Analysis</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+</tbody>
+</table>
+</details>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.expand", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,487 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Project #5 – Site-to-Site VPN Implementation Between Headquarters and Branch - Technical Coursework</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#project-5-site-to-site-vpn-implementation-between-headquarters-and-branch" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Technical Coursework" class="md-header__button md-logo" aria-label="Technical Coursework" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Technical Coursework
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Project #5 – Site-to-Site VPN Implementation Between Headquarters and Branch
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Technical Coursework" class="md-nav__button md-logo" aria-label="Technical Coursework" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Technical Coursework
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CITA 375
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cita-360/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CITA 360
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="project-5-site-to-site-vpn-implementation-between-headquarters-and-branch">Project #5 – Site-to-Site VPN Implementation Between Headquarters and Branch</h1>
+<p>This project demonstrates the implementation of a Site-to-Site VPN connection between an existing Headquarters (HQ) network and a newly deployed Branch network. Using pfSense firewalls and IPsec, I established an encrypted connection that allows Branch devices to securely communicate with the Headquarters LAN and DMZ networks. The goal was to provide secure remote connectivity and allow Branch clients to access the existing Nginx web resource hosted in the Headquarters DMZ.</p>
+<details class="note">
+<summary>1. Updated Network Diagram</summary>
+<p>This section documents the updated network architecture, including the existing Headquarters infrastructure and the newly created Branch network. The diagram shows the VPN endpoints, network interfaces, subnets, and traffic flow between the Branch and Headquarters DMZ.</p>
+<p><img alt="Project 5 Updated Network Diagram" src="../images/project-5/Screenshot1.png" /></p>
+</details>
+<details class="note">
+<summary>2. Branch Site Configuration</summary>
+<p><strong>Branch Network Addressing</strong></p>
+<p>I created a new Branch site using a pfSense firewall and a Windows 11 client. The Branch network uses its own addressing scheme so it does not overlap with the existing Headquarters networks.</p>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Interface</th>
+<th>IP Address</th>
+<th>Subnet</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Branch pfSense</td>
+<td>WAN</td>
+<td>136.204.37.28</td>
+<td>/24</td>
+<td>VPN endpoint</td>
+</tr>
+<tr>
+<td>Branch pfSense</td>
+<td>LAN</td>
+<td>176.16.1.1</td>
+<td>/30</td>
+<td>Branch gateway</td>
+</tr>
+<tr>
+<td>Branch Windows 11 Client</td>
+<td>NIC</td>
+<td>176.16.1.2</td>
+<td>/30</td>
+<td>Test host VM</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Branch WAN and LAN Configuration</strong></p>
+<p><img alt="Branch WAN and LAN Interface Configuration" src="../images/project-5/Screenshot2.png" /></p>
+<p><strong>Addressing Decisions</strong></p>
+<p>I configured the Branch network with separate WAN and LAN addresses to prevent conflicts with the Headquarters network. The WAN interface uses 136.204.37.28 so the Branch firewall can communicate over the internet and establish the VPN tunnel.</p>
+<p>The Branch LAN uses the 176.16.1.0/30 subnet. This small network provides addresses for the Branch firewall and its Windows 11 test client while keeping the Branch network separate from Headquarters.</p>
+</details>
+<details class="note">
+<summary>3. Site-to-Site VPN Configuration</summary>
+<p><strong>VPN Type and Configuration</strong></p>
+<p>I selected IPsec for the Site-to-Site VPN because it is supported by pfSense and provides encrypted communication between the two firewalls.</p>
+<p>I configured the tunnel using IKEv2 and a pre-shared key for authentication. AES encryption and SHA256 were used to protect the VPN connection. The Phase 2 configuration includes the Headquarters LAN, server network, and DMZ network so the Branch can communicate with the required resources.</p>
+<p><strong>Branch IPsec Configuration</strong></p>
+<p>The following screenshot shows the IPsec configuration on the Branch pfSense firewall.</p>
+<p><img alt="Branch IPsec VPN Configuration" src="../images/project-5/Screenshot3.png" /></p>
+<p><strong>Headquarters IPsec Configuration</strong></p>
+<p>The following screenshot shows the corresponding IPsec configuration on the Headquarters pfSense firewall.</p>
+<p><img alt="Headquarters IPsec VPN Configuration" src="../images/project-5/Screenshot4.png" /></p>
+<p><strong>Branch Tunnel Status</strong></p>
+<p><img alt="Branch IPsec Tunnel Status" src="../images/project-5/Screenshot5.png" /></p>
+<p><strong>Headquarters Tunnel Status</strong></p>
+<p><img alt="Headquarters IPsec Tunnel Status" src="../images/project-5/Screenshot6.png" /></p>
+<p><strong>Encryption and Authentication</strong></p>
+<p>I used a pre-shared key so both firewalls could authenticate each other before establishing the VPN connection. AES encryption protects the data traveling through the tunnel, while SHA256 provides cryptographic integrity. These settings help protect communication between the two sites while traffic travels across public infrastructure.</p>
+</details>
+<details class="note">
+<summary>4. Firewall Rules and Routing</summary>
+<p><strong>Headquarters IPsec Firewall Rules</strong></p>
+<p><img alt="Headquarters IPsec Firewall Rules" src="../images/project-5/Screenshot7.png" /></p>
+<p><strong>Branch IPsec Firewall Rules</strong></p>
+<p><img alt="Branch IPsec Firewall Rules" src="../images/project-5/Screenshot8.png" /></p>
+<p><strong>Allowed Traffic</strong></p>
+<p>The firewall rules allow the Branch and Headquarters networks to communicate over the VPN in a controlled way. The Branch is allowed to access the Headquarters LAN client and server networks and send ping requests to test connectivity.</p>
+<p>The Branch is also allowed to access specific services in the Headquarters DMZ, including HTTP, HTTPS, and the Nginx website on port 4321. Traffic that is not specifically permitted remains blocked by the default deny rule.</p>
+<p><strong>Headquarters Outbound NAT Configuration</strong></p>
+<p><img alt="Headquarters Outbound NAT Configuration" src="../images/project-5/Screenshot9.png" /></p>
+<p><strong>Branch Outbound NAT Configuration</strong></p>
+<p><img alt="Branch Outbound NAT Configuration" src="../images/project-5/Screenshot10.png" /></p>
+<p><strong>Confirming VPN Traffic Does Not Use WAN NAT</strong></p>
+<p>These screenshots show the outbound NAT configurations on both firewalls. VPN subnet traffic is routed through IPsec without requiring WAN NAT translation for communication between the Branch and Headquarters networks.</p>
+</details>
+<details class="note">
+<summary>5. VPN Connectivity Validation</summary>
+<p><strong>vmPing Connectivity Testing</strong></p>
+<p>I used vmPing to verify connectivity between the Branch LAN and the Headquarters networks. These tests helped confirm that devices at the two sites could communicate through the established VPN tunnel.</p>
+<p><img alt="Branch and Headquarters vmPing Connectivity Testing" src="../images/project-5/Screenshot11.png" /></p>
+<p><strong>Branch Access to the Headquarters DMZ Web Resource</strong></p>
+<p>I tested access to the existing Nginx web resource hosted in the Headquarters DMZ from a client on the Branch network. This confirmed that the Branch could reach the Headquarters web service through the VPN.</p>
+<p><img alt="Branch Client Accessing Headquarters DMZ Web Resource" src="../images/project-5/Screenshot12.png" /></p>
+<p><strong>Verifying IPsec Tunnel Traffic at the Branch</strong></p>
+<p>The following screenshot shows the IPsec tunnel status from the Branch firewall. The Phase 2 byte counters increase during communication between the Branch and Headquarters, demonstrating that traffic is passing through the tunnel.</p>
+<p><img alt="Branch IPsec Traffic Counters" src="../images/project-5/Screenshot13.png" /></p>
+<p><strong>Verifying IPsec Tunnel Traffic at Headquarters</strong></p>
+<p>This screenshot shows the corresponding tunnel status from the Headquarters firewall. The increasing Phase 2 byte counters provide additional confirmation that the VPN is carrying traffic between both sites.</p>
+<p><img alt="Headquarters IPsec Traffic Counters" src="../images/project-5/Screenshot14.png" /></p>
+</details>
+<details class="note">
+<summary>6. Troubleshooting and Project Reflection</summary>
+<p><strong>Phase 1 and Phase 2 Configuration Issues</strong></p>
+<p>At the beginning of the lab, I made several mistakes while configuring Phase 1 and Phase 2 for IPsec. In Phase 2, I initially entered the remote subnets using the LAN and WAN addresses of the actual Headquarters firewall. After troubleshooting, I realized that the remote networks needed to be the client and server networks connected to the LAN router, along with the DMZ network connected to the DMZ router.</p>
+<p>I also learned that the Phase 2 network definitions on the Headquarters and Branch firewalls needed to match each other correctly. After correcting those settings, the VPN configuration started working properly.</p>
+<p><strong>Firewall Rule Conflicts</strong></p>
+<p>I also encountered firewall problems that prevented traffic from passing between the Branch and Headquarters networks. At one point, devices could not ping each other, and I temporarily added an allow-all rule to help identify where traffic was being blocked.</p>
+<p>I discovered that some traffic was only permitted in one direction, so I needed to add rules to allow the required communication in both directions. Some rules were also too restrictive and did not allow protocols such as ICMP, which was necessary for ping testing.</p>
+<p>I also had to make sure the firewall rules were in the correct order so that permitted traffic was not blocked by the default deny rule. After correcting the rules and network definitions, communication through the VPN worked as expected.</p>
+<p><strong>What I Would Improve in a Real Enterprise Deployment</strong></p>
+<p>In a real enterprise environment, I would organize the firewall rules more carefully and allow only the exact traffic required for business operations. I would also make the rules more granular to provide better control over which devices and services can communicate.</p>
+<p>I would consider using an enterprise firewall platform with more advanced management features, especially in an environment with a large number of firewall rules and multiple sites.</p>
+<p><strong>Project Reflection</strong></p>
+<p>This project helped me understand how Site-to-Site VPN connections can securely connect geographically separate networks. I gained hands-on experience configuring IPsec, matching Phase 1 and Phase 2 settings, creating firewall rules, and troubleshooting routing and connectivity problems.</p>
+<p>One of the biggest lessons was that establishing a VPN tunnel is only part of the process. The correct network definitions, routing, and firewall permissions are also necessary for devices at each site to communicate successfully.</p>
+<p>Overall, this lab demonstrated how an organization can extend its existing network to a new branch office while maintaining secure access to internal resources such as a Headquarters DMZ web server.</p>
+</details>
+<details class="note">
+<summary>7. Grading Rubric</summary>
+<table>
+<thead>
+<tr>
+<th>Criteria</th>
+<th style="text-align: right;">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Branch Network Setup</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>VPN Tunnel Setup (Encrypted &amp; Stable)</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>DMZ Resource Access Over VPN</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Connectivity Validation (vmPing &amp; Testing)</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Documentation &amp; Diagram</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+</tbody>
+</table>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.expand", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

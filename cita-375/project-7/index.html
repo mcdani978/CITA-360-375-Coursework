@@ -1,0 +1,485 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Project #7: Centralized Authentication with RADIUS and Remote Access VPN - Technical Coursework</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#project-7-centralized-authentication-with-radius-and-remote-access-vpn" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Technical Coursework" class="md-header__button md-logo" aria-label="Technical Coursework" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Technical Coursework
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Project #7: Centralized Authentication with RADIUS and Remote Access VPN
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Technical Coursework" class="md-nav__button md-logo" aria-label="Technical Coursework" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Technical Coursework
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CITA 375
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cita-360/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CITA 360
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="project-7-centralized-authentication-with-radius-and-remote-access-vpn">Project #7: Centralized Authentication with RADIUS and Remote Access VPN</h1>
+<details class="note">
+<summary>1. Updated Network Diagram</summary>
+<p>This diagram shows the on-premises LAN, DMZ, pfSense firewall, NPS server, VPN clients, and the traffic paths used throughout the project.</p>
+<p><img alt="Project 7 Network Diagram" src="../images/project-7/Screenshot1.png" /></p>
+</details>
+<details class="note">
+<summary>2. Microsoft NPS (RADIUS) Configuration</summary>
+<p><strong>RADIUS Client Configuration</strong></p>
+<p>This screenshot shows pfSense configured as a RADIUS client on the NPS server.</p>
+<p><img alt="RADIUS Client Configuration" src="../images/project-7/Screenshot2.png" /></p>
+<p><strong>Network Policy Configuration</strong></p>
+<p>The following screenshots document the NPS network policies used to control VPN authentication and access.</p>
+<p><img alt="NPS Network Policy 1" src="../images/project-7/Screenshot3.png" /></p>
+<p><img alt="NPS Network Policy 2" src="../images/project-7/Screenshot4.png" /></p>
+<p><img alt="NPS Network Policy 3" src="../images/project-7/Screenshot5.png" /></p>
+<p><strong>Policy Logic</strong></p>
+<p>This policy controls who is allowed to connect to the VPN. Only users in the Morrisville VPN users group can successfully authenticate and gain access. If a user is not in that group, the connection is denied automatically.</p>
+<p><strong>Successful RADIUS Authentication Test</strong></p>
+<p>The OpenVPN GUI was not working correctly, so I performed the connection test through Command Prompt instead.</p>
+<p><img alt="RADIUS Authentication Test" src="../images/project-7/Screenshot6.png" /></p>
+<p><img alt="Successful RADIUS Authentication" src="../images/project-7/Screenshot7.png" /></p>
+<p><strong>NPS Event Viewer Confirmation</strong></p>
+<p>Event ID 6272 in the NPS server's Event Viewer confirms a successful network access authentication.</p>
+<p><img alt="NPS Event Viewer Successful Authentication" src="../images/project-7/Screenshot8.png" /></p>
+</details>
+<details class="note">
+<summary>3. pfSense RADIUS Integration (Administrative Authentication)</summary>
+<p><strong>RADIUS Server Configuration</strong></p>
+<p>This screenshot shows the RADIUS server configured in pfSense.</p>
+<p><img alt="pfSense RADIUS Server Configuration" src="../images/project-7/Screenshot9.png" /></p>
+<p><strong>Authentication Manager Settings</strong></p>
+<p>These settings configure pfSense to use RADIUS for administrative authentication while retaining the local administrator account as a backup.</p>
+<p><img alt="pfSense Authentication Manager" src="../images/project-7/Screenshot10.png" /></p>
+<p><strong>Successful Administrative Login</strong></p>
+<p>This screenshot demonstrates a successful pfSense administrative login using RADIUS credentials.</p>
+<p><img alt="Successful RADIUS Administrative Login" src="../images/project-7/Screenshot11.png" /></p>
+<p><strong>Successful VPN Login</strong></p>
+<p>The OpenVPN GUI was not working correctly, so I used Command Prompt to establish the VPN connection.</p>
+<p><img alt="Successful VPN Login" src="../images/project-7/Screenshot12.png" /></p>
+<p><strong>Failed VPN Login</strong></p>
+<p>This screenshot demonstrates a failed VPN login attempt using Command Prompt.</p>
+<p><img alt="Failed VPN Login" src="../images/project-7/Screenshot13.png" /></p>
+</details>
+<details class="note">
+<summary>4. Remote Access VPN Configuration</summary>
+<p><strong>VPN Server Settings</strong></p>
+<p>The following screenshots document the OpenVPN server configuration on pfSense.</p>
+<p><img alt="OpenVPN Server Configuration 1" src="../images/project-7/Screenshot14.png" /></p>
+<p><img alt="OpenVPN Server Configuration 2" src="../images/project-7/Screenshot15.png" /></p>
+<p><img alt="OpenVPN Server Configuration 3" src="../images/project-7/Screenshot16.png" /></p>
+<p><img alt="OpenVPN Server Configuration 4" src="../images/project-7/Screenshot17.png" /></p>
+<p><img alt="OpenVPN Server Configuration 5" src="../images/project-7/Screenshot18.png" /></p>
+<p><img alt="OpenVPN Server Configuration 6" src="../images/project-7/Screenshot19.png" /></p>
+<p><img alt="OpenVPN Server Configuration 7" src="../images/project-7/Screenshot20.png" /></p>
+<p><img alt="OpenVPN Server Configuration 8" src="../images/project-7/Screenshot21.png" /></p>
+<p><img alt="OpenVPN Server Configuration 9" src="../images/project-7/Screenshot22.png" /></p>
+<p><img alt="OpenVPN Server Configuration 10" src="../images/project-7/Screenshot23.png" /></p>
+<p><img alt="OpenVPN Server Configuration 11" src="../images/project-7/Screenshot24.png" /></p>
+<p><strong>RADIUS Authentication Integration</strong></p>
+<p>This screenshot documents the integration between the OpenVPN server and RADIUS authentication.</p>
+<p><img alt="OpenVPN RADIUS Integration" src="../images/project-7/Screenshot25.png" /></p>
+<p><strong>Client Profile Setup</strong></p>
+<p>These screenshots show the client profile setup used to connect to the remote access VPN.</p>
+<p><img alt="VPN Client Profile 1" src="../images/project-7/Screenshot26.png" /></p>
+<p><img alt="VPN Client Profile 2" src="../images/project-7/Screenshot27.png" /></p>
+<p><img alt="VPN Client Profile 3" src="../images/project-7/Screenshot28.png" /></p>
+<p><strong>Encrypted VPN Connection</strong></p>
+<p>This screenshot provides evidence of the established encrypted VPN connection.</p>
+<p><img alt="Encrypted VPN Connection" src="../images/project-7/Screenshot29.png" /></p>
+</details>
+<details class="note">
+<summary>5. Network Segmentation and Access Control Validation</summary>
+<p><strong>VPN Access to the DMZ Resource</strong></p>
+<p>This screenshot demonstrates a VPN user accessing the required DMZ resource.</p>
+<p><img alt="VPN Access to DMZ Resource" src="../images/project-7/Screenshot30.png" /></p>
+<p><strong>Controlled LAN Access</strong></p>
+<p>The VPN configuration permits the <code>vpnuser</code> account to access the LAN server network while restricting access to the LAN endpoint/user network. This demonstrates network segmentation and ensures that VPN users only reach authorized resources while being isolated from endpoint/user subnets to reduce lateral movement risk.</p>
+<p><img alt="Controlled LAN Access" src="../images/project-7/Screenshot31.png" /></p>
+<p><strong>Firewall Rule Configuration</strong></p>
+<p>This screenshot documents the firewall rules used to control VPN traffic and enforce the intended network access restrictions.</p>
+<p><img alt="VPN Firewall Rules" src="../images/project-7/Screenshot32.png" /></p>
+</details>
+<details class="note">
+<summary>6. Security Analysis</summary>
+<p><strong>Benefits of Centralized Authentication</strong></p>
+<p>Centralized authentication is useful because logins are checked in one place. It makes it easier to control who can access the network and quickly disable accounts when access is no longer needed. It also keeps account management organized instead of spreading accounts across individual systems.</p>
+<p><strong>Risks of Local-Only Accounts</strong></p>
+<p>If every device has its own user accounts, account management becomes difficult. Old accounts may not be removed, and users could retain access after they should no longer have it. Local-only accounts also make it harder to track and manage access consistently.</p>
+<p><strong>Split Tunneling vs. Full Tunneling</strong></p>
+<p>Split tunneling allows users to access the internet normally while also using the VPN, but it can be less secure because not all traffic passes through the organization's firewall. Full tunneling sends all traffic through the VPN, allowing network security rules to inspect and control that traffic.</p>
+<p><strong>Why RADIUS Improves Auditability</strong></p>
+<p>RADIUS provides centralized authentication records, including information about successful and failed login attempts. These logs make it easier to investigate access problems and identify authentication activity.</p>
+</details>
+<details class="note">
+<summary>7. Troubleshooting and Project Reflection</summary>
+<p><strong>NPS Policy and Group Membership Issues</strong></p>
+<p>One of the biggest challenges was configuring the NPS policies correctly. I initially had trouble logging into pfSense with the VPN users' credentials. Even though VPN authentication was successful, pfSense displayed an error saying the user did not have access to the page.</p>
+<p>I eventually discovered that the NPS policy needed a Class attribute matching the group name. Without that attribute, a user belonging to the group could authenticate but still fail to receive the expected administrative access. A reference photo I had taken helped me identify the missing setting.</p>
+<p><strong>OpenVPN GUI Issues</strong></p>
+<p>The OpenVPN GUI provided by pfSense was not working correctly, so I established the VPN connection through Command Prompt instead.</p>
+<p>I downloaded the inline configuration file from pfSense, placed it in the OpenVPN client configuration folder, and removed the old configuration. I then opened the configuration file in Notepad and removed the <code>inline configuration</code> line.</p>
+<p>I opened Command Prompt as an administrator and navigated to the OpenVPN installation directory:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="s2">"C:\\Program Files\\OpenVPN\\bin"</span>
+</code></pre></div>
+<p>I then started the VPN connection using the configuration file:</p>
+<div class="highlight"><pre><span></span><code><span class="n">openvpn</span><span class="p">.</span><span class="n">exe</span> <span class="p">-</span><span class="n">-config</span> <span class="s2">"C:\\Users\\admin\\OpenVPN\\config\\pfSense-UDP4-1194-administrator.ovpn"</span>
+</code></pre></div>
+<p>This allowed me to establish the VPN connection without relying on the GUI.</p>
+<p><strong>Firewall and Connectivity Issues</strong></p>
+<p>Configuring the appropriate firewall rules was another challenge. The rules needed to allow VPN users to reach authorized resources while restricting access to other network segments. Testing and adjusting the rules helped me understand how network segmentation and access policies work together.</p>
+<p><strong>Lessons Learned</strong></p>
+<p>This was the most challenging project I completed in CITA 375. Many settings had to match correctly for authentication and connectivity to work. I learned how NPS policies, RADIUS attributes, pfSense authentication, OpenVPN configuration, and firewall rules work together.</p>
+<p>I also learned the importance of troubleshooting methodically and documenting configurations. Despite the difficulties with the OpenVPN GUI and NPS policy settings, I was able to establish the VPN connection and demonstrate centralized authentication and controlled network access.</p>
+</details>
+<details class="note">
+<summary>8. Grading Rubric</summary>
+<table>
+<thead>
+<tr>
+<th>Criteria</th>
+<th style="text-align: right;">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microsoft NPS Configuration</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>pfSense RADIUS Admin Authentication</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>VPN Deployment with RADIUS</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>Segmentation &amp; Resource Access Control</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Documentation &amp; Analysis</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+</tbody>
+</table>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.expand", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

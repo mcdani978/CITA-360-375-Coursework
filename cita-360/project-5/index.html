@@ -1,0 +1,435 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Project 5 - Technical Coursework</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#project-5-advanced-os-deployment-and-customization" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Technical Coursework" class="md-header__button md-logo" aria-label="Technical Coursework" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Technical Coursework
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Project 5
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Technical Coursework" class="md-nav__button md-logo" aria-label="Technical Coursework" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Technical Coursework
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cita-375/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CITA 375
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CITA 360
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>&nbsp;</p>
+<h1 id="project-5-advanced-os-deployment-and-customization">Project 5 - Advanced OS Deployment and Customization</h1>
+<details class="note">
+<summary>1. Deployment Profile and Autopilot Setup</summary>
+<p>This section documents the creation of a new Windows Autopilot deployment profile and the registration of a Windows virtual machine through Microsoft Intune.</p>
+<p><strong>New Autopilot Deployment Profile</strong></p>
+<p>A new deployment profile was created for this lab to explore more advanced device deployment options. I continued using the user-driven Autopilot approach because of the limitations of my virtual machine environment.</p>
+<p><img alt="New Autopilot Deployment Profile" src="../images/project-5/Screenshot1.png" /></p>
+</details>
+<hr />
+<details class="note">
+<summary>2. Advanced Application Deployment</summary>
+<p><strong>Device Registration</strong></p>
+<p>I used PowerShell commands to export a CSV file containing the device's unique hardware information. Since the virtual machines were clones, generating a unique CSV file allowed me to register the device separately. I emailed the CSV file to my physical computer so I could upload it to Intune.</p>
+<p><img alt="Autopilot Hardware Information Export" src="../images/project-5/Screenshot2.png" /></p>
+<p>The device was successfully registered in Microsoft Intune.</p>
+<p><img alt="Device Registration in Intune" src="../images/project-5/Screenshot3.png" /></p>
+<p><img alt="Registered Device Details" src="../images/project-5/Screenshot4.png" /></p>
+<p><strong>Windows Out-of-Box Experience</strong></p>
+<p>Restarting the virtual machine did not automatically trigger the out-of-box experience. I had to locate the required file manually through File Explorer to begin the process.</p>
+<p><img alt="Starting the Out-of-Box Experience" src="../images/project-5/Screenshot5.png" /></p>
+<p><img alt="Windows Setup Process" src="../images/project-5/Screenshot6.png" /></p>
+<p><img alt="Autopilot Provisioning" src="../images/project-5/Screenshot7.png" /></p>
+<p><img alt="Device Configuration" src="../images/project-5/Screenshot8.png" /></p>
+<p><img alt="Completing Device Setup" src="../images/project-5/Screenshot9.png" /></p>
+<p><strong>Application Deployment Verification</strong></p>
+<p>Applications assigned to all devices in previous projects were automatically deployed to the new client machine, identified as Cita360Win10num6. This demonstrated how Intune can reuse existing application assignments when enrolling additional devices.</p>
+<p><img alt="Previously Configured Application Assignments" src="../images/project-5/Screenshot10.png" /></p>
+<p><img alt="Application Deployment" src="../images/project-5/Screenshot11.png" /></p>
+<p><img alt="Microsoft Store Applications" src="../images/project-5/Screenshot12.png" /></p>
+<p><img alt="Additional Application Deployment" src="../images/project-5/Screenshot13.png" /></p>
+<p><img alt="Installed Applications on the Client" src="../images/project-5/Screenshot14.png" /></p>
+</details>
+<hr />
+<details class="note">
+<summary>3. Automating OneDrive and SharePoint</summary>
+<p><strong>Known Folder Move (KFM)</strong></p>
+<p>I enabled Known Folder Move in OneDrive to synchronize the Desktop, Documents, and Pictures folders. This allows important user files to be backed up and synchronized through OneDrive rather than remaining only on the local device.</p>
+<p><img alt="OneDrive Folder Synchronization" src="../images/project-5/Screenshot15.png" /></p>
+<p><img alt="Synced OneDrive Folders" src="../images/project-5/Screenshot16.png" /></p>
+<p><strong>SharePoint Integration</strong></p>
+<p>I also configured a SharePoint library using the Add to OneDrive option. This allowed the library to appear alongside the user's OneDrive content and synchronize through the OneDrive client.</p>
+<p><img alt="SharePoint Library Integration" src="../images/project-5/Screenshot17.png" /></p>
+<p><img alt="SharePoint Synchronization" src="../images/project-5/Screenshot18.png" /></p>
+<p>Initially, folder synchronization did not work as expected. I resolved this by manually enabling folder backup through the OneDrive system tray icon. Once enabled, the folders began synchronizing properly within the OneDrive directory.</p>
+</details>
+<hr />
+<details class="note">
+<summary>4. Advanced Compliance Policies</summary>
+<p><strong>Compliance Policy Configuration</strong></p>
+<p>I created an advanced compliance policy for Windows 10 and Windows 11 devices. The policy included BitLocker encryption requirements, strong passwords with a minimum length of eight characters, and a low machine risk score.</p>
+<p>Noncompliant devices were configured to be marked immediately, users were notified through email, and devices were scheduled to be added to the retire list after one day.</p>
+<p><img alt="Advanced Compliance Policy" src="../images/project-5/Screenshot19.png" /></p>
+<p><img alt="Compliance Policy Settings" src="../images/project-5/Screenshot20.png" /></p>
+<p><img alt="Compliance Policy Enforcement" src="../images/project-5/Screenshot21.png" /></p>
+<p><strong>Testing Device Noncompliance</strong></p>
+<p>To test the policy, I disabled Real-Time Protection in Windows Virus and Threat Protection settings on the Cita360Win10num6 client. This caused the device to appear as noncompliant in Intune.</p>
+<p>The policy was expected to send an email notification and retire the device if it remained noncompliant for one day.</p>
+<p><img alt="Disabling Real-Time Protection" src="../images/project-5/Screenshot22.png" /></p>
+<p><img alt="Device Marked as Noncompliant" src="../images/project-5/Screenshot23.png" /></p>
+<p><strong>Email Notification</strong></p>
+<p>An email notification was received showing that the device had failed its compliance requirements.</p>
+<p><img alt="Noncompliance Email Notification" src="../images/project-5/Screenshot24.png" /></p>
+</details>
+<hr />
+<details class="note">
+<summary>5. Final Report, Troubleshooting, and Project Reflection</summary>
+<p><strong>Autopilot Approach</strong></p>
+<p>For this lab, I used the user-driven Autopilot deployment method. This required me to sign in with the account created for this class during the initial Windows setup. After signing in, the rest of the process was largely automated. The device joined Microsoft Entra ID, enrolled in Intune, configured itself, and began installing assigned applications.</p>
+<p>I chose user-driven deployment because of the limitations of my virtual machine environment. This allowed me to explore advanced deployment and management features without relying on Self-Deploying Mode.</p>
+<p><strong>Advanced Application Deployment</strong></p>
+<p>I reused applications configured through Intune in previous labs. These applications were already assigned to deploy across all devices, allowing the new client machine to receive them automatically. The deployed applications included Company Portal, ChatGPT, PDFGear, and Minecraft Education Edition, along with other previously configured applications.</p>
+<p><strong>OneDrive and SharePoint Integration</strong></p>
+<p>I enabled Known Folder Move to back up the Desktop, Documents, and Pictures folders to OneDrive. I also mapped a SharePoint library using the Add to OneDrive option.</p>
+<p>Initially, folder synchronization did not work as expected. I resolved this by manually enabling folder backup through the OneDrive system tray icon. After enabling the setting, the folders began synchronizing properly within the OneDrive directory.</p>
+<p><strong>Compliance Policy and Testing</strong></p>
+<p>I created a compliance policy that checked antivirus protection, password requirements, BitLocker encryption, and overall device health.</p>
+<p>To test noncompliance, I disabled Real-Time Protection on the Windows client. This caused Intune to mark the device as noncompliant and triggered an email notification. According to the configured policy, a device remaining noncompliant for more than 24 hours would be retired.</p>
+<p><strong>Challenges and Solutions</strong></p>
+<p>I encountered several challenges throughout the project:</p>
+<ul>
+<li>
+<p><strong>Device registration:</strong> Because the virtual machines were clones, I used a PowerShell script to generate unique hardware information in a CSV file. I transferred the file to my physical computer so I could upload it to Intune.</p>
+</li>
+<li>
+<p><strong>Out-of-Box Experience:</strong> Restarting the device did not trigger OOBE automatically. I located and launched the required file manually through File Explorer.</p>
+</li>
+<li>
+<p><strong>Delayed application and policy synchronization:</strong> Some changes did not appear immediately. I learned to manually synchronize the device through the Intune client to help apply updates.</p>
+</li>
+<li>
+<p><strong>OneDrive synchronization:</strong> I initially had difficulty locating the correct settings for folder backup. Enabling folder backup through the OneDrive system tray resolved the issue.</p>
+</li>
+<li>
+<p><strong>Testing noncompliance:</strong> I had difficulty simulating a noncompliant device. Disabling Real-Time Protection successfully triggered the expected compliance status change.</p>
+</li>
+</ul>
+<p><strong>Project Reflection</strong></p>
+<p>This lab gave me hands-on experience deploying and managing Windows devices using Microsoft Intune and Microsoft Endpoint Manager. It was valuable to see how Autopilot, application deployment, OneDrive, SharePoint, and compliance policies work together in a managed environment.</p>
+<p>I learned how existing application assignments can simplify the setup of additional devices, how OneDrive can protect and synchronize important user folders, and how compliance policies can identify devices that do not meet organizational security requirements.</p>
+<p>These techniques are useful in real-world IT environments because they reduce manual setup, provide a consistent user experience, protect organizational data, and help administrators maintain security across managed devices.</p>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.expand", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

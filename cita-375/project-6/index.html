@@ -1,0 +1,462 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Project #6: Securely Connecting On-Premises LAN to Azure Cloud via Site-to-Site VPN (100 pts) - Technical Coursework</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#project-6-securely-connecting-on-premises-lan-to-azure-cloud-via-site-to-site-vpn-100-pts" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Technical Coursework" class="md-header__button md-logo" aria-label="Technical Coursework" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Technical Coursework
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Project #6: Securely Connecting On-Premises LAN to Azure Cloud via Site-to-Site VPN (100 pts)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Technical Coursework" class="md-nav__button md-logo" aria-label="Technical Coursework" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Technical Coursework
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CITA 375
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cita-360/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CITA 360
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="project-6-securely-connecting-on-premises-lan-to-azure-cloud-via-site-to-site-vpn-100-pts">Project #6: Securely Connecting On-Premises LAN to Azure Cloud via Site-to-Site VPN (100 pts)</h1>
+<p>This project demonstrates a hybrid network connecting an existing on-premises environment to Microsoft Azure using an encrypted site-to-site IPsec VPN. The implementation reuses the existing pfSense infrastructure and provides secure access to an Azure-hosted virtual machine and web service without exposing Remote Desktop to the public internet.</p>
+<details class="note">
+<summary>1. Hybrid Network Diagram</summary>
+<p>This diagram shows the existing on-premises LAN and DMZ, pfSense firewall, encrypted VPN tunnel, Azure Virtual Network, Azure VPN Gateway, and Azure virtual machine.</p>
+<p><img alt="Project 6 Hybrid Network Diagram" src="../images/project-6/Screenshot1.png" /></p>
+</details>
+<details class="note">
+<summary>2. Azure Configuration</summary>
+<p>This section documents the Azure networking infrastructure created to support the site-to-site VPN connection.</p>
+<p><strong>Virtual Network (VNet)</strong></p>
+<p><img alt="Azure Virtual Network" src="../images/project-6/Screenshot2.png" /></p>
+<p><strong>VNet Subnets</strong></p>
+<p><img alt="Azure Subnets" src="../images/project-6/Screenshot3.png" /></p>
+<p><strong>Azure VPN Gateway</strong></p>
+<p><img alt="Azure VPN Gateway" src="../images/project-6/Screenshot4.png" /></p>
+<p><strong>Local Network Gateway</strong></p>
+<p><img alt="Azure Local Network Gateway" src="../images/project-6/Screenshot5.png" /></p>
+<p><strong>Network Security Group (NSG) Rules</strong></p>
+<p><img alt="Azure NSG Rules" src="../images/project-6/Screenshot6.png" /></p>
+<p>The Azure VNet uses the address space <code>10.3.0.0/16</code>. The Azure VM is located at <code>10.3.0.4</code>. The Local Network Gateway represents the on-premises network, allowing Azure to identify and route traffic through the VPN connection.</p>
+</details>
+<details class="note">
+<summary>3. Site-to-Site VPN Configuration</summary>
+<p>The site-to-site VPN connects the existing pfSense firewall to the Azure VPN Gateway using IPsec.</p>
+<p><strong>pfSense IPsec Configuration</strong></p>
+<p><img alt="pfSense IPsec Configuration" src="../images/project-6/Screenshot7.png" /></p>
+<p><strong>VPN Tunnel Status</strong></p>
+<p><img alt="VPN Tunnel Status" src="../images/project-6/Screenshot8.png" /></p>
+<p><strong>Encryption and Authentication</strong></p>
+<p>The VPN uses AES256 encryption to protect data traveling between the on-premises network and Azure. SHA256 provides integrity checking to help ensure data is not modified during transmission. A pre-shared key is used for authentication so both VPN endpoints can verify each other before establishing the connection.</p>
+</details>
+<details class="note">
+<summary>4. Secure Access Validation</summary>
+<p>This section demonstrates access to Azure resources from the on-premises network through the VPN tunnel.</p>
+<p><strong>Remote Desktop Connection to Azure VM</strong></p>
+<p><img alt="RDP Session from On-Premises LAN" src="../images/project-6/Screenshot9.png" /></p>
+<p><strong>Azure-Hosted Web Service</strong></p>
+<p><img alt="Azure Web Service" src="../images/project-6/Screenshot10.png" /></p>
+<p><strong>Network Security Group - RDP Access Restrictions</strong></p>
+<p><img alt="NSG RDP Restrictions" src="../images/project-6/Screenshot11.png" /></p>
+<p>The NSG rules restrict inbound Remote Desktop traffic on TCP port 3389 to the private network <code>192.168.0.0/16</code>. This prevents unrestricted public internet access to RDP.</p>
+<p><strong>Testing RDP from a Personal Computer</strong></p>
+<p><img alt="Public RDP Access Test" src="../images/project-6/Screenshot12.png" /></p>
+<p>This test demonstrates that Remote Desktop is not accessible through the public internet. Access is intended to occur through the private VPN connection.</p>
+<p><strong>Additional NSG Rules</strong></p>
+<p><img alt="Additional NSG Rules" src="../images/project-6/Screenshot13.png" /></p>
+</details>
+<details class="note">
+<summary>5. Connectivity Testing and Routing</summary>
+<p><strong>vmPing Connectivity Results</strong></p>
+<p><img alt="vmPing Results" src="../images/project-6/Screenshot14.png" /></p>
+<p><strong>Azure-to-On-Premises Reachability</strong></p>
+<p><img alt="Azure to On-Premises Reachability" src="../images/project-6/Screenshot15.png" /></p>
+<p><strong>Routing Behavior</strong></p>
+<p>The on-premises and Azure networks communicate through the encrypted VPN tunnel. When a device on the on-premises LAN sends traffic to Azure, pfSense routes the traffic through the VPN instead of sending it directly across the public internet.</p>
+<p>Azure receives the traffic within its virtual network (<code>10.3.0.0/16</code>) and delivers it to the appropriate destination, such as the virtual machine at <code>10.3.0.4</code>.</p>
+<p>This allows the two networks to communicate as connected private environments while maintaining separate IP address ranges.</p>
+</details>
+<details class="note">
+<summary>6. Security and Architecture Analysis</summary>
+<p><strong>Benefits of a Hybrid Cloud VPN</strong></p>
+<p>A hybrid cloud VPN allows an on-premises network and Azure to communicate securely through an encrypted tunnel instead of relying on publicly exposed services. This protects traffic traveling between networks such as <code>192.168.0.0/16</code> and <code>10.3.0.0/16</code>.</p>
+<p>It also allows users to access Azure resources, including the virtual machine at <code>10.3.0.4</code>, as though they were connected to a private network. Organizations can retain important local infrastructure while using cloud resources for additional storage, computing power, and application hosting.</p>
+<p><strong>Risks of Exposing RDP Publicly</strong></p>
+<p>Exposing Remote Desktop Protocol (RDP) to the public internet creates an opportunity for unauthorized users to attempt connections and attack the system. Restricting TCP port 3389 to trusted private networks and VPN traffic reduces this exposure.</p>
+<p><strong>Like-Device VPN vs. Dissimilar-Device VPN</strong></p>
+<p>In Project 5, the VPN connected two pfSense firewalls using IPsec. Because both endpoints used the same platform, their Phase 1, Phase 2, and encryption settings were configured in similar interfaces.</p>
+<p>Project 6 uses a dissimilar-device VPN connection between pfSense and the Microsoft Azure VPN Gateway. Azure manages some networking and gateway functions differently, while pfSense requires its own manual configuration. Both sides still need matching VPN parameters, but the settings are managed through two different platforms.</p>
+<p>This makes Project 6 more representative of real-world hybrid cloud environments, where organizations connect traditional network infrastructure to cloud networking services.</p>
+<p><strong>Trade-Offs of a Hybrid Design</strong></p>
+<p>A hybrid network provides access to cloud resources while allowing an organization to maintain its existing on-premises infrastructure. However, it introduces additional complexity because administrators must manage both local firewall settings and Azure networking resources.</p>
+<p>Troubleshooting can also become more difficult because problems may involve routing, VPN configuration, gateway provisioning, or cloud firewall rules.</p>
+</details>
+<details class="note">
+<summary>7. Troubleshooting and Project Reflection</summary>
+<p><strong>Campus Network and DNS Problems</strong></p>
+<p>The lab was especially challenging because campus network and Cloudflare issues affected the virtual machine environments. My hosted website also became unavailable during this period.</p>
+<p>I eventually discovered that the DNS settings on my Debian Docker environment had changed. I corrected the DNS configuration by editing <code>/etc/resolv.conf</code> using nano. Finding the cause took considerable troubleshooting.</p>
+<p><strong>Azure Region Restrictions</strong></p>
+<p>At the beginning of the Azure setup, I encountered a location policy that prevented me from creating resources in East US. Other students had success using East US 2, while I eventually got the resources working by selecting North Central US.</p>
+<p><strong>VPN Connection and WAN IP Issues</strong></p>
+<p>Initially, the VPN tunnel between pfSense and Azure showed a status of "Not connected." The Phase 1 and Phase 2 settings did not fully match between the two endpoints.</p>
+<p>Another issue involved the WAN/public IP address configured in pfSense and Azure. After correcting the WAN IP to <code>135.232.229.207</code>, the tunnel began establishing properly.</p>
+<p>Later, campus network disruptions caused the WAN address to change again. I had to identify the new address and update the Azure configuration. Once the correct WAN IP was entered, vmPing connectivity finally worked.</p>
+<p><strong>Phase 2 and Routing Problems</strong></p>
+<p>I also experienced routing issues when attempting to reach the Azure VM at <code>10.3.0.4</code>. The traffic selectors and subnet ranges were not aligned correctly between the on-premises network (<code>192.168.0.0/16</code>) and Azure (<code>10.3.0.0/16</code>).</p>
+<p>Phase 2 encryption and Perfect Forward Secrecy (PFS) settings also required adjustment to match Azure. After correcting the settings to use AES256, SHA256, and the appropriate PFS configuration, traffic began passing through the tunnel.</p>
+<p><strong>Reflection</strong></p>
+<p>This was one of the most challenging projects because it involved coordinating an existing on-premises network with a separate cloud networking environment. I learned how important it is to verify public IP addresses, routing, subnet configurations, encryption settings, and firewall rules on both sides of a VPN connection.</p>
+<p>The experience also showed me how real-world hybrid cloud environments can be difficult to troubleshoot when problems occur across multiple systems and platforms.</p>
+</details>
+<details class="note">
+<summary>Grading Rubric</summary>
+<table>
+<thead>
+<tr>
+<th>Criteria</th>
+<th style="text-align: right;">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network &amp; Azure Infrastructure Configuration</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>VPN Tunnel Setup (Encrypted &amp; Stable)</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>Secure Azure Service Access (No Public RDP)</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>Connectivity Validation</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>Documentation &amp; Diagram</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>100</strong></td>
+</tr>
+</tbody>
+</table>
+</details>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.expand", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
