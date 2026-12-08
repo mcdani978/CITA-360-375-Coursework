@@ -167,23 +167,23 @@ A collection of assignments, labs, and technical projects completed under Profes
           nginx:alpine
         ```
 
-        **Deployment screenshots:**
+**Deployment screenshots:**
 
-        ![Screenshot 16 - Nginx Docker deployment](images/project-1/Screenshot16.png)
+![Screenshot 16 - Nginx Docker deployment](images/project-1/ScreenShot16.png)
 
-        *Figure 16: Nginx and Docker deployment.*
+*Figure 16: Nginx and Docker deployment.*
 
-        ![Screenshot 17 - Nginx Docker deployment](images/project-1/ScreenShot17.png)
+![Screenshot 17 - Nginx Docker deployment](images/project-1/Screenshot17.png)
 
-        *Figure 17: Nginx and Docker deployment.*
+*Figure 17: Nginx and Docker deployment.*
 
-        ![Screenshot 18 - Nginx Docker deployment](images/project-1/Screenshot18.png)
+![Screenshot 18 - Nginx Docker deployment](images/project-1/ScreenShot18.png)
 
-        *Figure 18: Nginx and Docker deployment.*
+*Figure 18: Nginx and Docker deployment.*
 
-        ![Screenshot 19 - Nginx Docker deployment](images/project-1/ScreenShot19.png)
+![Screenshot 19 - Nginx Docker deployment](images/project-1/ScreenShot19.png)
 
-        *Figure 19: Nginx and Docker deployment.*
+*Figure 19: Nginx and Docker deployment.*
 
     ??? note "9. Troubleshooting"
 
