@@ -151,41 +151,39 @@ A collection of assignments, labs, and technical projects completed under Profes
 
         The project required verifying that LAN systems could access the DMZ service without exposing it publicly.
 
-        **Docker commands:**
+      **Docker commands:**
 
-        ```bash
-        mkdir -p "$PWD/nginx_site"
-        echo "Hello from nginx" > "$PWD/nginx_site/index.html"
+    ```bash
+    mkdir -p "$PWD/nginx_site"
+    echo "Hello from nginx" > "$PWD/nginx_site/index.html"
 
-        docker rm -f nginx 2>/dev/null
+    docker rm -f nginx 2>/dev/null
 
-        docker run -d \
-          --name nginx \
-          -p 80:80 \
-          -v "$PWD/nginx_site:/usr/share/nginx/html:ro" \
-          --restart unless-stopped \
-          nginx:alpine
-        ```
+    docker run -d \
+      --name nginx \
+      -p 80:80 \
+      -v "$PWD/nginx_site:/usr/share/nginx/html:ro" \
+      --restart unless-stopped \
+      nginx:alpine
+    ```
 
-**Deployment screenshots:**
+    **Deployment screenshots:**
 
-![Screenshot 16 - Nginx Docker deployment](images/project-1/ScreenShot16.png)
+    ![Screenshot 16 - Nginx Docker deployment](images/project-1/ScreenShot16.png)
 
-*Figure 16: Nginx and Docker deployment.*
+    *Figure 16: Nginx and Docker deployment.*
 
-![Screenshot 17 - Nginx Docker deployment](images/project-1/Screenshot17.png)
+    ![Screenshot 17 - Nginx Docker deployment](images/project-1/Screenshot17.png)
 
-*Figure 17: Nginx and Docker deployment.*
+    *Figure 17: Nginx and Docker deployment.*
 
-![Screenshot 18 - Nginx Docker deployment](images/project-1/ScreenShot18.png)
+    ![Screenshot 18 - Nginx Docker deployment](images/project-1/ScreenShot18.png)
 
-*Figure 18: Nginx and Docker deployment.*
+    *Figure 18: Nginx and Docker deployment.*
 
-![Screenshot 19 - Nginx Docker deployment](images/project-1/ScreenShot19.png)
+    ![Screenshot 19 - Nginx Docker deployment](images/project-1/ScreenShot19.png)
 
-*Figure 19: Nginx and Docker deployment.*
-
-    ??? note "9. Troubleshooting"
+    *Figure 19: Nginx and Docker deployment.*
 
         During this lab, I encountered several issues because some of my initial interface configurations were incorrect.
 
